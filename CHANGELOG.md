@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - A quiet author credit (github.com/kleinpimmel) at the bottom of every panel page; the README shows the icon.
 
+### Changed
+- New orange brand icon.
+
 ## [0.3.3] - 2026-11-30
 
 ### Changed
