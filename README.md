@@ -91,7 +91,7 @@ sleeps on Wi-Fi, prefer a cable, because a sleeping LG on Wi-Fi may not rejoin a
 browser is on screen, Jutsu TV switches to the TV's own video player first. A home-screen app id can be set per TV for
 the browser fallback.
 
-**The Jutsu app on an LG.** With [Jutsu for webOS](https://github.com/kleinpimmel/jutsu-webos) installed on the TV,
+**The Jutsu app on an LG.** With [Jutsu for webOS](https://github.com/kleinpimmel/jutsu-webos) 0.1.1 or newer installed on the TV,
 episodes open in the app instead of streaming through Home Assistant (option **Play in the Jutsu app when the TV has
 it**, on by default; it is checked at every start, so installing the app later just works). The app plays with the
 account signed in on the TV, picks up where the site left off, saves the progress to jut.su itself and has its own

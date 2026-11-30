@@ -15,7 +15,13 @@ from custom_components.jutsu_tv.ha.bridge import HaError
 from custom_components.jutsu_tv.i18n import t
 from custom_components.jutsu_tv.playback.base import PlayerError, Target
 from custom_components.jutsu_tv.playback.target import app_for, build_targets
-from custom_components.jutsu_tv.playback.webos_app import APP_ID, LAUNCH_COMMAND, LIST_COMMAND, WebosApp
+from custom_components.jutsu_tv.playback.webos_app import (
+    APP_ID,
+    APP_INFO_COMMAND,
+    LAUNCH_COMMAND,
+    WebosApp,
+    version_tuple,
+)
 from custom_components.jutsu_tv.tracker.session import State
 from tests.unit.conftest import FakeHa
 
@@ -26,37 +32,46 @@ def _tv(ha: FakeHa, *, app_id: str = "com.webos.app.livetv", state: str = "on") 
     ha.set(TV, state, {"app_id": app_id, "source": "Live TV"})
 
 
-def _launch_points(*ids: str) -> dict[str, Any]:
-    """What ``webostv.command`` answers through the bridge: the reply keyed by the entity."""
-    return {
-        "service_response": {TV: {"launchPoints": [{"id": i, "title": i} for i in ids], "returnValue": True}}
-    }
+def _app_info(version: str) -> dict[str, Any]:
+    """What ``webostv.command`` answers through the bridge: the reply keyed by the entity (as an LG answers)."""
+    info = {"id": APP_ID, "version": version, "title": "Jutsu", "type": "web"}
+    return {"service_response": {TV: {"appInfo": info, "appId": APP_ID, "returnValue": True}}}
 
 
 # --- the app on the TV ----------------------------------------------------------------------------------------------
-async def test_installed_reads_the_launch_points(fake_ha: FakeHa) -> None:
+async def test_installed_asks_for_the_app_and_its_version(fake_ha: FakeHa) -> None:
     _tv(fake_ha)
-    fake_ha.service_hook = lambda d, s, data: _launch_points("youtube.leanback.v4", APP_ID)
+    fake_ha.service_hook = lambda d, s, data: _app_info("0.2.0")
     assert await WebosApp(fake_ha, TV).installed()
-    assert fake_ha.service_calls("webostv", "command") == [{"entity_id": TV, "command": LIST_COMMAND}]
-
-    fake_ha.service_hook = lambda d, s, data: _launch_points("youtube.leanback.v4")
-    assert not await WebosApp(fake_ha, TV).installed()
-
-
-async def test_installed_without_asking_while_the_app_is_in_front(fake_ha: FakeHa) -> None:
-    _tv(fake_ha, app_id=APP_ID)
-    assert await WebosApp(fake_ha, TV).installed()
-    assert fake_ha.calls == []
+    assert fake_ha.service_calls("webostv", "command") == [
+        {"entity_id": TV, "command": APP_INFO_COMMAND, "payload": {"id": APP_ID}}
+    ]
 
 
-async def test_installed_is_false_when_the_tv_cannot_be_asked(fake_ha: FakeHa) -> None:
+@pytest.mark.parametrize(
+    ("version", "usable"), [("0.1.0", False), ("0.1.1", True), ("0.10.0", True), ("1.0", True)]
+)
+async def test_the_app_is_used_from_0_1_1(fake_ha: FakeHa, version: str, usable: bool) -> None:
+    """0.1.0 did not come to the front when relaunched while it ran in the background."""
+    _tv(fake_ha, app_id=APP_ID)  # even in front, an old app is not used
+    fake_ha.service_hook = lambda d, s, data: _app_info(version)
+    assert await WebosApp(fake_ha, TV).installed() is usable
+
+
+def test_version_tuple() -> None:
+    assert version_tuple("0.1.1") == (0, 1, 1) and version_tuple(" 1.2 ") == (1, 2)
+    assert version_tuple("0.2.0-beta") == (0, 2, 0) and version_tuple("0.10.0") > version_tuple("0.9.9")
+
+
+async def test_an_app_the_tv_does_not_have_is_not_installed(fake_ha: FakeHa) -> None:
     _tv(fake_ha, state="off")
 
     def refuse(domain: str, service: str, data: dict) -> None:
         raise HaError("webostv.command failed: TV unreachable")
 
-    fake_ha.service_hook = refuse
+    fake_ha.service_hook = refuse  # the TV answers getAppInfo for an app it lacks with an error, or is off
+    assert not await WebosApp(fake_ha, TV).installed()
+    fake_ha.service_hook = lambda d, s, data: {"service_response": {TV: {"returnValue": True}}}
     assert not await WebosApp(fake_ha, TV).installed()
 
 
