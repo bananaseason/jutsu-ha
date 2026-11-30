@@ -296,8 +296,10 @@ async def test_play_by_anime_passes_season_episode_quality_and_tv(
         "reply": "play ok",
         "episode": {"slug": "frieren"},
     }  # the runtime's marker is gone
-    assert one.last("play") == (("Frieren", 2, 5, 720, "bedroom"), {})
+    assert one.last("play") == (("Frieren", 2, 5, 720, "bedroom"), {"from_start": False})
     assert one.names() == ["start_request", "play"]  # a refused start is told on the now-playing sensor too
+    await call(hass, "play", {"anime": "Хоримия", "season": 2, "episode": 6, "from_start": True})
+    assert one.last("play") == (("Хоримия", 2, 6, None, None), {"from_start": True})  # «…сначала» by voice
 
 
 async def test_play_by_episode_id_and_path(hass: HomeAssistant, one: FakeService) -> None:
@@ -309,7 +311,7 @@ async def test_play_by_episode_id_and_path(hass: HomeAssistant, one: FakeService
     await call(hass, "play", {"episode_path": "frieren/episode-3.html"})
     assert one.last("play_episode_path") == (
         ("frieren/episode-3.html",),
-        {"target": None, "quality": None},
+        {"target": None, "quality": None, "from_start": False},
     )
 
 
@@ -350,7 +352,6 @@ async def test_a_failing_background_start_is_logged_not_raised(
         ({"episode_id": 3, "episode_path": "a/episode-1.html"}, "play_one_of"),
         ({"episode_id": 3, "episode": 2}, "play_numbers_need_anime"),
         ({"episode_path": "a/episode-1.html", "season": 2}, "play_numbers_need_anime"),
-        ({"anime": "Frieren", "from_start": True}, "play_from_start_needs_episode_id"),
         ({"anime": "Frieren", "quality": 144}, "invalid_quality"),
         ({"anime": "Frieren", "target": "garage"}, "unknown_target"),
     ],

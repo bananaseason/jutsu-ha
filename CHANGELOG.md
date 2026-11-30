@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows
   plays: the media player and the now-playing sensor show the episode, its title and position, a pause and the next
   episode the app moved on to by itself. Meanwhile the media player has no pause / stop / next buttons and the panel's
   player bar shows the progress without them: the app is driven from the TV.
+- `jutsu_tv.play` takes `from_start` with an anime (and season / episode) or an episode path too, not only with an
+  episode id. In the Jutsu app on an LG it starts the episode at 0:00 from app 0.3.1 on; with an older app such a start
+  streams from 0:00 instead.
 
 ### Changed
 - The media player follows Home Assistant's TV-show fields: `media_title` is the episode (its title, else its label),

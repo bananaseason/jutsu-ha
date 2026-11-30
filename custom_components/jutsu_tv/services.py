@@ -264,8 +264,6 @@ async def _handle_play(hass: HomeAssistant, entry: ConfigEntry, call: ServiceCal
     if (season is not None or episode is not None) and anime is None:
         raise _invalid("play_numbers_need_anime")
     from_start = bool(data.get("from_start"))
-    if from_start and episode_id is None:
-        raise _invalid("play_from_start_needs_episode_id")
     quality = None if data.get("quality") is None else _check_quality(data["quality"])
     target = _optional_target(svc, data.get("target"))
 
@@ -274,9 +272,9 @@ async def _handle_play(hass: HomeAssistant, entry: ConfigEntry, call: ServiceCal
         if episode_id is not None:
             start = svc.play_episode(episode_id, target=target, quality=quality, from_start=from_start)
         elif path is not None:
-            start = svc.play_episode_path(path, target=target, quality=quality)
+            start = svc.play_episode_path(path, target=target, quality=quality, from_start=from_start)
         else:
-            start = svc.play(anime, season, episode, quality, target)
+            start = svc.play(anime, season, episode, quality, target, from_start=from_start)
         return reply_dict(await svc.start_request(start))
 
     return await _dispatch(hass, entry, call, work)

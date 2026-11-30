@@ -781,7 +781,10 @@ class Service(CatalogueMixin):
         target: str | None = None,
         *,
         chat_id: str = "",
+        from_start: bool = False,
     ) -> Reply:
+        """Play an anime: the episode named (at 0:00 on a stream, where the site left off in the TV app), else the
+        resume point. ``from_start``: at 0:00 wherever it plays."""
         if quality is not None and quality not in QUALITIES:
             return Reply(True, t("quality.unknown", quality=quality), ok=False)
         if target is not None and target not in self.targets:
@@ -799,8 +802,16 @@ class Service(CatalogueMixin):
                 start_s = 0
             else:
                 ep, start_s = await self._resume_point(anime)
+                if from_start:
+                    start_s = 0
             return await self._start(
-                anime, ep, start_s, target or self._last_target, quality=quality, site_resume=episode is None
+                anime,
+                ep,
+                start_s,
+                target or self._last_target,
+                quality=quality,
+                site_resume=episode is None and not from_start,
+                from_start=from_start,
             )
         except (LoginExpired, SiteError, GatedError) as e:
             return await self._site_error(e)
@@ -1849,7 +1860,13 @@ class Service(CatalogueMixin):
         return reply
 
     async def play_episode_path(
-        self, path: str, *, target: str | None = None, quality: int | None = None, chat_id: str = ""
+        self,
+        path: str,
+        *,
+        target: str | None = None,
+        quality: int | None = None,
+        chat_id: str = "",
+        from_start: bool = False,
     ) -> Reply:
         """Play the exact episode at ``path`` (``slug/season-3/episode-4.html``): a «На очереди» tile of the account's
         jut.su home, which may belong to an anime the catalogue has never seen. The anime page is read when needed
@@ -1880,7 +1897,9 @@ class Service(CatalogueMixin):
                 await self.repo.upsert_episodes(ep.anime_slug, [ep])
         except (LoginExpired, SiteError, GatedError) as e:
             return await self._site_error(e)
-        return await self._play_known(ep, target=target, quality=quality, site_resume=True)
+        return await self._play_known(
+            ep, target=target, quality=quality, site_resume=not from_start, from_start=from_start
+        )
 
     async def _play_known(
         self,
@@ -1901,7 +1920,14 @@ class Service(CatalogueMixin):
                 start_s = resume_start(prog.position_s, prog.duration_s or ep.duration_s, self.rules)
             where = target or self._current_target() or self._last_target
             reply = await self._start(
-                anime, ep, start_s, where, quality=quality, reply_key="play.episode", site_resume=site_resume
+                anime,
+                ep,
+                start_s,
+                where,
+                quality=quality,
+                reply_key="play.episode",
+                site_resume=site_resume,
+                from_start=from_start,
             )
         except (LoginExpired, SiteError, GatedError) as e:
             return await self._site_error(e)
@@ -2596,6 +2622,7 @@ class Service(CatalogueMixin):
         quality: int | None = None,
         reply_key: str = "play.started",
         site_resume: bool = False,
+        from_start: bool = False,
     ) -> Reply:
         target = self.targets.get(target_name)
         if target is None:
@@ -2621,7 +2648,9 @@ class Service(CatalogueMixin):
             )
             return Reply(True, t("play.already"), ok=True)
         if target.app is not None and reply_key != "quality.changed":
-            in_app = await self._start_in_app(anime, ep, target_name, target.app, target)
+            in_app = await self._start_in_app(
+                anime, ep, target_name, target.app, target, from_start=from_start
+            )
             if in_app is not None:
                 return in_app
         wanted = await self._quality_for(anime.slug, quality)
@@ -2678,7 +2707,14 @@ class Service(CatalogueMixin):
         )
 
     async def _start_in_app(
-        self, anime: Anime, ep: Episode, target_name: str, app: AppLauncher, target: Target
+        self,
+        anime: Anime,
+        ep: Episode,
+        target_name: str,
+        app: AppLauncher,
+        target: Target,
+        *,
+        from_start: bool = False,
     ) -> Reply | None:
         """Hand the episode to the Jutsu app on the TV (LG webOS) in place of a stream from Home Assistant.
 
@@ -2686,7 +2722,7 @@ class Service(CatalogueMixin):
         progress to jut.su itself, so no tracker session runs: a running one is stopped first (it saves its
         position), and the anime is re-read from the site once the app leaves the screen. ``start`` of the
         now-playing sensor says ``app`` meanwhile. None = the TV has no app or refused to launch it: the caller
-        streams as usual (the TV is on by then)."""
+        streams as usual (the TV is on by then), as for ``from_start`` with an app too old to start at 0:00."""
         if ep.id is None:
             await self.repo.upsert_episodes(anime.slug, [ep])
         self._start_seq += 1
@@ -2726,12 +2762,18 @@ class Service(CatalogueMixin):
                 event(self.log, "play.app_absent", target=target_name)
                 self._start_info = {"phase": ""}
                 return None
-            await app.play(ep.path, slug=anime.slug, title=anime.title)
+            if from_start and not app.can_start_over():
+                event(self.log, "play.app_cannot_start_over", target=target_name)  # the stream starts at 0:00
+                self._start_info = {"phase": ""}
+                return None
+            await app.play(ep.path, slug=anime.slug, title=anime.title, from_start=from_start)
         except PlayerError as e:
             event(self.log, "play.app_failed", level=logging.WARNING, target=target_name, error=str(e))
             self._start_info = {"phase": ""}
             return None
-        event(self.log, "play.app", slug=anime.slug, episode=ep.code, target=target_name)
+        event(
+            self.log, "play.app", slug=anime.slug, episode=ep.code, target=target_name, from_start=from_start
+        )
         self._last_anime, self._last_target = anime.slug, target_name
         await self.repo.set_setting(SETTING_LAST_ANIME, anime.slug)
         await self.repo.set_setting(SETTING_LAST_TARGET, target_name)

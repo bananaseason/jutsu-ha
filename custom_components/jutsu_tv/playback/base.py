@@ -103,8 +103,12 @@ class AppLauncher(Protocol):
 
     async def installed(self) -> bool: ...
 
-    async def play(self, path: str, *, slug: str = "", title: str = "") -> None:
-        """Open the episode page ``path`` in the app. Raises :class:`PlayerError`."""
+    def can_start_over(self) -> bool:
+        """Whether the app (as ``installed()`` found it) can start an episode at 0:00."""
+        ...
+
+    async def play(self, path: str, *, slug: str = "", title: str = "", from_start: bool = False) -> None:
+        """Open the episode page ``path`` in the app, at 0:00 with ``from_start``. Raises :class:`PlayerError`."""
         ...
 
     async def in_front(self) -> bool:

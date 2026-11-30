@@ -30,6 +30,8 @@ log = logging.getLogger(__name__)
 
 APP_ID = "com.github.kleinpimmel.jutsu"
 MIN_VERSION = (0, 1, 1)
+# the first app that takes ``fromStart`` (start at 0:00, not at the site's position)
+FROM_START_VERSION = (0, 3, 1)
 LAUNCH_COMMAND = "system.launcher/launch"
 APP_INFO_COMMAND = "com.webos.applicationManager/getAppInfo"
 STATUS_PORT = 47801
@@ -110,10 +112,10 @@ class WebosApp:
         self._ha = ha
         self.entity_id = entity_id
         self.app_id = app_id
-        self._host = (
-            host  # the TV's address as its webOS config entry knows it (read on every call: it may move)
-        )
+        # the TV's address as its webOS config entry knows it (read on every call: it may move)
+        self._host = host
         self._http = http
+        self.version: tuple[int, ...] | None = None  # of the app, as the last ``installed()`` found it
 
     async def installed(self) -> bool:
         """Whether the TV has the app in a usable version (``getAppInfo``: the TV answers with an error for an app it
@@ -129,7 +131,8 @@ class WebosApp:
             log.info("event=webos_app.absent entity=%s app=%s error=%s", self.entity_id, self.app_id, exc)
             return False
         version = _app_version(reply, self.app_id)
-        usable = version is not None and version_tuple(version) >= MIN_VERSION
+        self.version = version_tuple(version) if version is not None else None
+        usable = self.version is not None and self.version >= MIN_VERSION
         log.info(
             "event=webos_app.installed entity=%s app=%s version=%s usable=%s",
             self.entity_id,
@@ -139,9 +142,16 @@ class WebosApp:
         )
         return usable
 
-    async def play(self, path: str, *, slug: str = "", title: str = "") -> None:
-        """Launch the app on the episode page ``path``. Raises :class:`PlayerError` when the TV refused."""
+    def can_start_over(self) -> bool:
+        """Whether the app found by the last ``installed()`` can start an episode at 0:00 (``fromStart``)."""
+        return self.version is not None and self.version >= FROM_START_VERSION
+
+    async def play(self, path: str, *, slug: str = "", title: str = "", from_start: bool = False) -> None:
+        """Launch the app on the episode page ``path`` (at 0:00 with ``from_start``, else where the site left off).
+        Raises :class:`PlayerError` when the TV refused."""
         params: dict[str, Any] = {"action": "play", "path": path}
+        if from_start:
+            params["fromStart"] = True
         if slug:
             params["slug"] = slug
         if title:

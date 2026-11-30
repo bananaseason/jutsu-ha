@@ -20,6 +20,7 @@ from custom_components.jutsu_tv.playback.target import app_for, build_targets
 from custom_components.jutsu_tv.playback.webos_app import (
     APP_ID,
     APP_INFO_COMMAND,
+    FROM_START_VERSION,
     LAUNCH_COMMAND,
     STATUS_PORT,
     WebosApp,
@@ -96,6 +97,25 @@ async def test_play_launches_the_episode(fake_ha: FakeHa) -> None:
             },
         }
     ]
+
+
+async def test_from_start_needs_an_app_that_takes_it(fake_ha: FakeHa) -> None:
+    """``fromStart`` (0:00, not the site's position) is sent only to an app that knows it."""
+    _tv(fake_ha)
+    app = WebosApp(fake_ha, TV)
+    assert not app.can_start_over()  # not asked yet
+    for version, can in (("0.3.0", False), (".".join(map(str, FROM_START_VERSION)), True), ("1.0.0", True)):
+        fake_ha.service_hook = lambda d, s, data, v=version: _app_info(v)
+        assert await app.installed() and app.can_start_over() is can
+    fake_ha.service_hook = None
+    await app.play("horimiya/season-2/episode-6.html", slug="horimiya", from_start=True)
+    params = fake_ha.service_calls("webostv", "command")[-1]["payload"]["params"]
+    assert params == {
+        "action": "play",
+        "path": "horimiya/season-2/episode-6.html",
+        "slug": "horimiya",
+        "fromStart": True,
+    }
 
 
 async def test_a_refused_launch_is_a_player_error(fake_ha: FakeHa) -> None:
@@ -208,6 +228,7 @@ class FakeApp:
 
     def __init__(self, *, installed: bool = True, fail: bool = False) -> None:
         self.is_installed, self.fail = installed, fail
+        self.start_over = True
         self.front = False
         self.now: AppStatus | None = None
         self.launched: list[dict[str, str]] = []
@@ -215,10 +236,15 @@ class FakeApp:
     async def installed(self) -> bool:
         return self.is_installed
 
-    async def play(self, path: str, *, slug: str = "", title: str = "") -> None:
+    def can_start_over(self) -> bool:
+        return self.start_over
+
+    async def play(self, path: str, *, slug: str = "", title: str = "", from_start: bool = False) -> None:
         if self.fail:
             raise PlayerError("refused")
         self.launched.append({"path": path, "slug": slug, "title": title})
+        if from_start:
+            self.launched[-1]["from_start"] = True
         self.front = True
 
     async def in_front(self) -> bool:
@@ -449,3 +475,36 @@ async def test_a_stream_wins_over_an_old_app_report(
     assert (
         np["state"] == "playing" and np["attributes"].get("via") != "app" and np["attributes"]["episode"] == 1
     )
+
+
+async def test_from_start_in_the_app(clock: FakeClock, svc: Service, app: FakeApp) -> None:
+    """«второй сезон шестую серию сначала»: the app is told to start at 0:00."""
+    r = await clock.drive(svc.play("naruto", episode=2, from_start=True))
+    assert r.ok and r.data["via"] == "app"
+    assert app.launched == [
+        {"path": "naruto/episode-2.html", "slug": "naruto", "title": "Наруто", "from_start": True}
+    ]
+    await clock.drive(svc.play("naruto", episode=3))  # without it: where the site left off
+    assert "from_start" not in app.launched[-1]
+
+
+async def test_from_start_with_an_app_too_old_streams_from_0(
+    clock: FakeClock, svc: Service, app: FakeApp, players
+) -> None:
+    app.start_over = False
+    r = await clock.drive(svc.play("naruto", episode=2, from_start=True))
+    assert r.ok and app.launched == [] and players["dlna"].url is not None
+    assert svc.tracker.state is State.PLAYING and svc.tracker.session.position_s < 30
+
+
+async def test_from_start_without_an_episode_starts_the_resume_point_over(
+    clock: FakeClock, svc: Service, app: FakeApp, players
+) -> None:
+    app.is_installed = False
+    anime = await svc._load_anime("naruto")
+    started = (await svc.repo.list_episodes("naruto"))[1]
+    await svc.repo.set_progress(started.id, 700, 1400)  # half watched: the resume point, at 700 s
+    ep, start_s = await svc._resume_point(anime)
+    assert ep.path == started.path and start_s > 600
+    r = await clock.drive(svc.play("naruto", from_start=True))
+    assert r.ok and svc.tracker.session.episode.path == ep.path and svc.tracker.session.position_s < 30

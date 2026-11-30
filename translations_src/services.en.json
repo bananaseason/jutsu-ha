@@ -60,7 +60,7 @@
         },
         "from_start": {
           "name": "From the start",
-          "description": "Play an unfinished episode from the beginning instead of resuming. Works only with an episode id."
+          "description": "Start at 0:00 instead of where the episode was left, on a stream or in the Jutsu app on an LG. Works with an anime (and season / episode), an episode path or an episode id."
         }
       }
     },
@@ -291,9 +291,6 @@
     },
     "play_numbers_need_anime": {
       "message": "Season and episode go with an anime title."
-    },
-    "play_from_start_needs_episode_id": {
-      "message": "from_start goes with an episode_id."
     },
     "text_required": {
       "message": "The text is empty."
