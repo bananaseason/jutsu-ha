@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-11-30
+
+### Changed
+- The project moved to `github.com/kleinpimmel`; the Jutsu webOS app it launches is now `com.github.kleinpimmel.jutsu`
+  (install the app's matching release on the TV).
+
 ## [0.3.1] - 2026-11-30
 
 ### Changed
