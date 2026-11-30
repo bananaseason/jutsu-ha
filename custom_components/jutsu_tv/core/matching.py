@@ -20,6 +20,16 @@ EXACT_ONLY_MAX = 4  # aliases up to this long («AoT», «FMAB», «ОПМ») co
 # a longer alias counts from this fuzzy score: «love lies» is not «solo leveling» at 0.6
 ALIAS_MIN_SCORE = 0.75
 WORD_SCORE = 75  # ``names_only``: a query word is (a typo of) a title word from this ratio up («нарута» ~ «наруто» = 83)
+# A spoken title reaches us as speech-to-text heard it («Хоримия» may come as «Харими Наджуцу»):
+SOUND_FACTOR = (
+    0.85  # a match of the *sound keys* (unstressed vowels merged) counts this much of a spelled one ...
+)
+SOUND_MAX = (
+    STRONG_SCORE - 0.01
+)  # ... and never alone decides: it adds a candidate for the LLM, no automatic pick
+SPAN_FACTOR = 0.8  # per query word left out, only when the whole query finds nothing (``match``)
+MAX_SPAN_WORDS = 6  # longer queries are not cut into spans
+MIN_SPAN_CHARS = 4  # a span shorter than this (letters only) says nothing
 
 
 @dataclass(slots=True)
@@ -71,6 +81,35 @@ def translit_lat_to_ru(text: str) -> str:
             out.append(text[i])
             i += 1
     return "".join(out).replace("ё", "е")
+
+
+# --- sound: how a Russian title sounds, the way speech-to-text spells it -------------------------------------------------
+# Unstressed «о» is said «а», «е»/«э»/«я» drift to «и»/«а», «ы» to «и»; doubled letters are one sound. Both the query and
+# the titles are reduced the same way, so «харими» meets «хоримия» (0.92) where the spelling gives 0.77.
+_SOUND = str.maketrans(
+    {"о": "а", "е": "и", "э": "и", "я": "а", "ю": "у", "ы": "и", "й": "и", "ь": None, "ъ": None}
+)
+_RE_DOUBLE = re.compile(r"(\w)\1+")
+
+
+def sound_key(norm: str) -> str:
+    """A normalised Russian string as it sounds (Latin letters stay as they are)."""
+    return _RE_DOUBLE.sub(r"\1", norm.translate(_SOUND))
+
+
+def spans(norm: str) -> list[tuple[str, float]]:
+    """For 2..``MAX_SPAN_WORDS`` words every shorter run of the words of ``norm``, with ``SPAN_FACTOR`` per word left
+    out: «харими наджуцу» → «харими» (0.8), «наджуцу» (0.8)."""
+    words = norm.split()
+    out: list[tuple[str, float]] = []
+    if not 2 <= len(words) <= MAX_SPAN_WORDS:
+        return out
+    for size in range(len(words) - 1, 0, -1):
+        for start in range(len(words) - size + 1):
+            part = " ".join(words[start : start + size])
+            if compact_length(part) >= MIN_SPAN_CHARS:
+                out.append((part, SPAN_FACTOR ** (len(words) - size)))
+    return out
 
 
 # --- scoring ----------------------------------------------------------------------------------------------------------
@@ -164,11 +203,26 @@ def score(query: str, candidate: str) -> float:
     return min(best, 100) / 100
 
 
+@lru_cache(maxsize=65536)
+def _sound_of(text: str) -> str:
+    return sound_key(text)
+
+
 def match(query: str, catalogue: list[Anime], *, limit: int = 10) -> list[Match]:
-    """Fuzzy-match ``query`` against titles (ru/en), aliases and transliterations; best first."""
+    """Fuzzy-match ``query`` against titles (ru/en), aliases and transliterations; best first. Also by sound
+    (``SOUND_FACTOR``), and when the whole query finds nothing, by the runs of its words (``spans``): a spoken title
+    comes as speech-to-text heard it, sometimes with a misheard extra word («Харими Наджуцу» for «Хоримия»)."""
     norm = normalize(query)
     if not norm:
         return []
+    results = _match_variants(norm, [(norm, 1.0, sound_key(norm))], catalogue)
+    if not results:
+        results = _match_variants(norm, [(p, f, sound_key(p)) for p, f in spans(norm)], catalogue)
+    results.sort(key=lambda m: (-m.score, len(m.anime.title_ru)))
+    return results[:limit]
+
+
+def _match_variants(norm: str, variants: list[tuple[str, float, str]], catalogue: list[Anime]) -> list[Match]:
     compact = norm.replace(" ", "")
     results: list[Match] = []
     for anime in catalogue:
@@ -177,13 +231,19 @@ def match(query: str, catalogue: list[Anime], *, limit: int = 10) -> list[Match]
             if floor >= 1.0:  # exact only: no fuzzy scoring at all
                 value = weight if norm == text or compact == text.replace(" ", "") else 0.0
             else:
-                value = score(norm, text)
-                value = value * weight if value >= floor else 0.0
+                sound = _sound_of(text)
+                value = 0.0
+                for part, factor, part_sound in variants:
+                    spelled = score(part, text)
+                    heard = score(part_sound, sound)
+                    if spelled >= floor:
+                        value = max(value, spelled * weight * factor)
+                    if heard >= floor:
+                        value = max(value, min(heard * SOUND_FACTOR, SOUND_MAX) * weight * factor)
             best = max(best, value)
         if best >= PLAUSIBLE_SCORE:
             results.append(Match(anime=anime, score=round(best, 4)))
-    results.sort(key=lambda m: (-m.score, len(m.anime.title_ru)))
-    return results[:limit]
+    return results
 
 
 def choose(matches: list[Match]) -> tuple[str, list[Match]]:

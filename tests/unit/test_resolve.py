@@ -90,6 +90,17 @@ async def test_sure_match_skips_llm(filled: Repo, cfg: Config) -> None:
     assert await filled.get_alias("наруто") is None  # sure matches are not cached
 
 
+async def test_a_misheard_title_reaches_the_llm(repo: Repo, cfg: Config) -> None:
+    """«Хоримия» heard as «Харими Наджуцу»: the whole query finds nothing, its words give the LLM a candidate."""
+    await repo.upsert_anime(Anime("horimiya", "Хоримия", "Horimiya", episode_count=13))
+    for a in catalogue():
+        await repo.upsert_anime(a)
+    llm = FakeLlm('{"slug": "horimiya"}')
+    res = await make(repo, cfg, llm).resolve("Харими Наджуцу")
+    assert res.slug == "horimiya" and res.source == "llm"
+    assert "speech recognition" in llm.prompts[0] and "slug=horimiya" in llm.prompts[0]
+
+
 async def test_slug_is_resolved_directly(filled: Repo, cfg: Config) -> None:
     llm = FakeLlm("NONE")
     res = await make(filled, cfg, llm).resolve("shingeki-2")

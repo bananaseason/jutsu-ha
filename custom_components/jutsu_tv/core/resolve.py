@@ -83,7 +83,9 @@ class ResolveResult:
 PROMPT_HEAD = (
     "You are a catalogue lookup helper for an anime streaming site, not a home assistant: do not use any tools, "
     "do not control any devices. The user typed or said an anime title; it may be a Russian or English "
-    "translation, a transliteration, a nickname, an abbreviation or have typos. Choose the catalogue entry the "
+    "translation, a transliteration, a nickname, an abbreviation or have typos. A said title comes from speech "
+    'recognition: it may be spelled the way it sounds, with a misheard extra word or a word missing ("Харими '
+    'Наджуцу" was "Хоримия"); judge by sound too. Choose the catalogue entry the '
     "user means. Sequels, seasons and films are separate entries: take the one the query names; if it names no "
     "season, prefer the main (first) series. If none of the entries is clearly the one meant, answer NONE.\n"
     'Answer with JSON only and nothing else: {"slug": "<slug of the entry>"} or {"slug": "NONE"}.\n'

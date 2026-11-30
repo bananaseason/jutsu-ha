@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 from custom_components.jutsu_tv.core.matching import (
+    STRONG_SCORE,
     Match,
     candidates,
     choose,
@@ -10,6 +11,8 @@ from custom_components.jutsu_tv.core.matching import (
     names_only,
     normalize,
     score,
+    sound_key,
+    spans,
     translit_lat_to_ru,
     translit_ru_to_lat,
 )
@@ -186,3 +189,48 @@ def test_names_only_short_titles() -> None:
     )
     assert names_only("нарута", CATALOGUE[2])
     assert not names_only("ван пис в очередь", one_piece)
+
+
+# --- spoken titles: as speech-to-text heard them («Хоримия» may come as «Харими Наджуцу») ---------------
+HEARD = [
+    Anime(slug="horimiya", title_ru="Хоримия", title_en="Horimiya"),
+    Anime(slug="aria", title_ru="Ария", title_en="Aria"),
+    Anime(slug="kusuriya", title_ru="Монолог фармацевта", title_en="Kusuriya no Hitorigoto"),
+    Anime(slug="naruto", title_ru="Наруто", title_en="Naruto"),
+    Anime(
+        slug="boruto", title_ru="Боруто: Новое поколение Наруто", title_en="Boruto: Naruto Next Generations"
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("heard", "slug"),
+    [
+        (
+            "харими наджуцу",
+            "horimiya",
+        ),  # a misheard extra word: the whole query finds nothing, a run of it does
+        ("харими", "horimiya"),
+        ("хари мия", "horimiya"),
+        ("монолог фармазона", "kusuriya"),
+    ],
+)
+def test_a_misheard_title_still_finds_the_anime(heard: str, slug: str) -> None:
+    found = match(heard, HEARD)
+    assert found and found[0].anime.slug == slug, found[:3]
+
+
+def test_sound_alone_never_decides() -> None:
+    """«нарута» sounds exactly like «наруто», yet a sound match stays under the automatic pick: the LLM decides."""
+    assert sound_key("наруто") == sound_key("нарута") == "нарута"
+    heard_only = match("нарута", [Anime(slug="naruto", title_ru="Наруто")])
+    assert heard_only[0].score < STRONG_SCORE
+    assert match("боруто", HEARD)[0].anime.slug == "boruto"  # a spelled match still wins over a sound one
+
+
+def test_runs_of_words_only_when_the_whole_query_finds_nothing() -> None:
+    assert spans("харими наджуцу") == [("харими", 0.8), ("наджуцу", 0.8)]
+    assert spans("хоримия") == []
+    # «наруто ураганные» names a longer title: the run «наруто» must not pull the shorter one ahead
+    found = match("наруто боруто новое поколение", HEARD)
+    assert found[0].anime.slug == "boruto"

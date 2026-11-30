@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-11-30
+
+### Fixed
+- A title said to a voice assistant is found as speech-to-text spelled it: the matcher also compares how titles
+  sound (unstressed vowels merged; such a match only adds a candidate for the conversation agent, never an automatic
+  pick) and, when the whole query finds nothing, runs of its words («Харими Наджуцу» → «Хоримия»). The agent's prompt
+  says a said title may be misheard.
+
 ## [0.2.0] - 2026-11-30
 
 ### Added
