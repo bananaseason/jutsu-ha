@@ -1199,7 +1199,7 @@ wheels = [
 
 [[package]]
 name = "jutsu-tv"
-version = "0.3.3"
+version = "0.3.4"
 source = { virtual = "." }
 
 [package.dev-dependencies]

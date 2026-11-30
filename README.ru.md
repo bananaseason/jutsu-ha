@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/kleinpimmel/jutsu-ha/main/custom_components/jutsu_tv/brand/icon@2x.png" alt="Jutsu TV" width="128"></p>
+
 # Jutsu TV для Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
