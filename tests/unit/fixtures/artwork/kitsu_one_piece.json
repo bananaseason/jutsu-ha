@@ -1,0 +1,56 @@
+{
+  "data": [
+    {
+      "id": "12",
+      "type": "anime",
+      "links": {"self": "https://kitsu.io/api/edge/anime/12"},
+      "attributes": {
+        "slug": "one-piece",
+        "canonicalTitle": "One Piece",
+        "titles": {"en": "One Piece", "en_jp": "One Piece", "ja_jp": "ワンピース"},
+        "abbreviatedTitles": ["OP"],
+        "subtype": "TV",
+        "status": "current",
+        "startDate": "1999-10-20",
+        "endDate": null,
+        "episodeCount": null,
+        "averageRating": "83.14",
+        "userCount": 91123,
+        "synopsis": "Gol D. Roger was known as the Pirate King.\nNow Luffy sets out to find his treasure.",
+        "posterImage": {
+          "tiny": "https://media.kitsu.app/anime/poster_images/12/tiny.jpg",
+          "large": "https://media.kitsu.app/anime/poster_images/12/large.jpg",
+          "original": "https://media.kitsu.app/anime/poster_images/12/original.png"
+        },
+        "coverImage": {
+          "tiny": "https://media.kitsu.app/anime/cover_images/12/tiny.jpg",
+          "large": "https://media.kitsu.app/anime/cover_images/12/large.jpg",
+          "original": "https://media.kitsu.app/anime/cover_images/12/original.png"
+        }
+      }
+    },
+    {
+      "id": "44120",
+      "type": "anime",
+      "links": {"self": "https://kitsu.io/api/edge/anime/44120"},
+      "attributes": {
+        "slug": "one-piece-film-red",
+        "canonicalTitle": "One Piece Film: Red",
+        "titles": {"en": "One Piece Film: Red", "en_jp": "One Piece Film: Red", "ja_jp": "ONE PIECE FILM RED"},
+        "abbreviatedTitles": [],
+        "subtype": "movie",
+        "status": "finished",
+        "startDate": "2022-08-06",
+        "endDate": "2022-08-06",
+        "episodeCount": 1,
+        "posterImage": {
+          "large": "https://media.kitsu.app/anime/poster_images/44120/large.jpg",
+          "original": "https://media.kitsu.app/anime/poster_images/44120/original.jpg"
+        },
+        "coverImage": null
+      }
+    }
+  ],
+  "meta": {"count": 2},
+  "links": {"first": "https://kitsu.io/api/edge/anime?filter%5Btext%5D=One+Piece&page%5Blimit%5D=8&page%5Boffset%5D=0"}
+}

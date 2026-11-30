@@ -1,0 +1,49 @@
+{
+  "services": {
+    "command": {
+      "service": "mdi:text-box-outline"
+    },
+    "play": {
+      "service": "mdi:play"
+    },
+    "continue": {
+      "service": "mdi:play-circle-outline"
+    },
+    "switch_target": {
+      "service": "mdi:television-guide"
+    },
+    "set_quality": {
+      "service": "mdi:quality-high"
+    },
+    "follow": {
+      "service": "mdi:bell-ring-outline"
+    },
+    "unfollow": {
+      "service": "mdi:bell-off-outline"
+    },
+    "recommend": {
+      "service": "mdi:thumb-up-outline"
+    },
+    "search": {
+      "service": "mdi:magnify"
+    },
+    "select_anime": {
+      "service": "mdi:card-text-outline"
+    },
+    "browse_catalog": {
+      "service": "mdi:view-grid-outline"
+    },
+    "get_anime": {
+      "service": "mdi:information-outline"
+    },
+    "sync_library": {
+      "service": "mdi:sync"
+    },
+    "rematch_artwork": {
+      "service": "mdi:image-search-outline"
+    },
+    "resolve": {
+      "service": "mdi:text-search"
+    }
+  }
+}

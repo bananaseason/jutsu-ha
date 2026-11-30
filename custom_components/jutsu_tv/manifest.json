@@ -1,0 +1,37 @@
+{
+  "domain": "jutsu_tv",
+  "name": "Jutsu TV",
+  "after_dependencies": [
+    "cast",
+    "conversation",
+    "dlna_dmr",
+    "samsungtv",
+    "telegram_bot",
+    "webostv"
+  ],
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
+  "codeowners": [
+    "@kleinpimmel"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "ssdp"
+  ],
+  "documentation": "https://github.com/kleinpimmel/jutsu-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/kleinpimmel/jutsu-ha/issues",
+  "loggers": [
+    "aiosqlite"
+  ],
+  "requirements": [
+    "aiosqlite>=0.20",
+    "rapidfuzz>=3.9"
+  ],
+  "version": "0.1.0"
+}

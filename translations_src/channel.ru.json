@@ -1,0 +1,120 @@
+{
+  "config_subentries": {
+    "channel": {
+      "entry_type": "Канал уведомлений",
+      "initiate_flow": {
+        "user": "Добавить канал уведомлений",
+        "reconfigure": "Изменить канал уведомлений"
+      },
+      "step": {
+        "user": {
+          "title": "Канал уведомлений",
+          "description": "Куда Jutsu TV будет присылать сообщения?",
+          "data": {
+            "kind": "Тип канала"
+          },
+          "data_description": {
+            "kind": "Чат Telegram ещё и управляет телевизором фразами вроде «смотри Фрирен». Остальные получатели только получают уведомления."
+          }
+        },
+        "reconfigure": {
+          "title": "Канал уведомлений"
+        },
+        "telegram_bot": {
+          "title": "Бот Telegram",
+          "description": "Выберите бота, настроенного в интеграции Telegram bot Home Assistant.",
+          "data": {
+            "bot_entry_id": "Бот Telegram"
+          },
+          "data_description": {
+            "bot_entry_id": "Бот, настроенный в интеграции Telegram bot Home Assistant, который отправляет сообщения."
+          }
+        },
+        "telegram_chat": {
+          "title": "Чат Telegram",
+          "description": "В списке только чаты, добавленные боту как «Разрешённый ID чата» (Настройки > Устройства и службы > Telegram bot). При сохранении в чат уходит тестовое сообщение.",
+          "data": {
+            "name": "Название",
+            "chat_id": "Чат",
+            "commands": "Принимать команды из этого чата"
+          },
+          "data_description": {
+            "name": "Показывается на странице интеграции, например «Чат Ани».",
+            "chat_id": "Чат, куда приходят сообщения.",
+            "commands": "Позволяет управлять телевизором из этого чата фразами вроде «смотри Фрирен» или «продолжи»."
+          }
+        },
+        "notify_entity": {
+          "title": "Сущность notify",
+          "description": "Сообщения приходят простым текстом.",
+          "data": {
+            "name": "Название",
+            "entity_id": "Сущность notify"
+          },
+          "data_description": {
+            "name": "Например, «Телефон Ани».",
+            "entity_id": "Сущность notify, например мобильное приложение на телефоне."
+          }
+        },
+        "notify_service": {
+          "title": "Сервис notify",
+          "description": "Старые сервисы notify получают простой текст с заголовком.",
+          "data": {
+            "name": "Название",
+            "service": "Сервис notify"
+          },
+          "data_description": {
+            "name": "Например, «Телефон Ани».",
+            "service": "Имя сервиса с notify. или без, например mobile_app_my_phone. Список: Инструменты разработчика > Действия."
+          }
+        },
+        "kinds": {
+          "title": "Что отправлять",
+          "description": "Выберите, что получает этот канал.",
+          "data": {
+            "kinds": "Уведомления"
+          },
+          "data_description": {
+            "kinds": "Отметьте уведомления, которые должен получать этот канал."
+          }
+        }
+      },
+      "error": {
+        "no_telegram_bot": "В Home Assistant ещё нет бота Telegram. Сначала добавьте интеграцию Telegram bot, потом вернитесь сюда.",
+        "chat_not_allowed": "Этот чат не входит в разрешённые для бота. Добавьте его как «Разрешённый ID чата» в интеграции Telegram bot и повторите.",
+        "chat_unreachable": "Telegram не принял тестовое сообщение ({error}). Отправьте боту /start из этого чата и повторите.",
+        "chat_in_use": "Этот чат уже подключён как канал.",
+        "chat_used_elsewhere": "Этот чат уже используется другим аккаунтом Jutsu TV. Чат может принадлежать только одному аккаунту.",
+        "channel_in_use": "Этот получатель уже подключён как канал.",
+        "notify_target_missing": "В Home Assistant нет такого получателя notify."
+      },
+      "abort": {
+        "no_telegram_bot": "В Home Assistant ещё нет бота Telegram. Сначала добавьте интеграцию Telegram bot, потом вернитесь сюда.",
+        "unknown_channel": "У этого канала неизвестный тип. Удалите его и добавьте заново.",
+        "reconfigure_successful": "Канал обновлён."
+      }
+    }
+  },
+  "selector": {
+    "channel_kind": {
+      "options": {
+        "telegram_bot": "Чат Telegram",
+        "notify_entity": "Сущность notify (телефон и другое)",
+        "notify_service": "Сервис notify (устаревший способ)"
+      }
+    },
+    "channel_kinds": {
+      "options": {
+        "new_episode": "Новая серия отслеживаемого аниме",
+        "digest": "Сводка после тихих часов",
+        "login": "Проблемы со входом",
+        "next_up": "Дальше: конец серии и отсчёт до следующей",
+        "series_end": "Просмотрена последняя вышедшая серия",
+        "autoplay_failed": "Не запустилась следующая серия",
+        "voice_replies": "Ответы на голосовые команды (только Telegram)",
+        "playback_started": "Запуск серии на телевизоре",
+        "playback_failed": "Не удалось запустить серию"
+      }
+    }
+  }
+}

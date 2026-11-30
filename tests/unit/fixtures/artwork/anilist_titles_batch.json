@@ -1,0 +1,115 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 16498,
+          "title": {
+            "romaji": "Shingeki no Kyojin",
+            "english": "Attack on Titan",
+            "native": "進撃の巨人"
+          },
+          "synonyms": [
+            "SnK",
+            "AoT",
+            "Ataque a los Titanes",
+            "Ataque dos Titãs",
+            "L'Attacco dei Giganti",
+            "מתקפת הטיטאנים",
+            "进击的巨人",
+            "L’Attaque des Titans",
+            "الهجوم على العمالقة",
+            "ผ่าพิภพไททัน",
+            "حمله به تایتان",
+            "Ataque de Titãs",
+            "Atak Tytanów",
+            "Атака титанов",
+            "Đại Chiến Titan"
+          ]
+        },
+        {
+          "id": 21459,
+          "title": {
+            "romaji": "Boku no Hero Academia",
+            "english": "My Hero Academia",
+            "native": "僕のヒーローアカデミア"
+          },
+          "synonyms": [
+            "BNHA",
+            "MHA",
+            "나의 히어로 아카데미아 1기",
+            "나히아 1기",
+            "אקדמיית הגיבורים שלי",
+            "我的英雄学院",
+            "มายฮีโร่ อคาเดเมีย",
+            "أكاديميتي للأبطال",
+            "Η Δική Μου Ακαδημία Ηρώων",
+            "Akademia bohaterów",
+            "Моя геройская академия",
+            "Hősakadémia",
+            "Học Viện Anh Hùng"
+          ]
+        },
+        {
+          "id": 154587,
+          "title": {
+            "romaji": "Sousou no Frieren",
+            "english": "Frieren: Beyond Journey’s End",
+            "native": "葬送のフリーレン"
+          },
+          "synonyms": [
+            "Frieren at the Funeral",
+            "장송의 프리렌",
+            "Frieren - Oltre la Fine del Viaggio",
+            "คำอธิษฐานในวันที่จากลา Frieren",
+            "Frieren e a Jornada para o Além",
+            "Frieren – Nach dem Ende der Reise",
+            "葬送的芙莉蓮",
+            "Frieren: Más allá del final del viaje",
+            "Frieren en el funeral",
+            "Sōsō no Furīren",
+            "Frieren. U kresu drogi",
+            "Frieren - Pháp sư tiễn táng",
+            "Фрирен, провожающая в последний путь",
+            "فريرن: ما وراء نهاية الرحلة",
+            "Frieren: Tras finalizar el viaje"
+          ]
+        },
+        {
+          "id": 5114,
+          "title": {
+            "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+            "english": "Fullmetal Alchemist: Brotherhood",
+            "native": "鋼の錬金術師 FULLMETAL ALCHEMIST"
+          },
+          "synonyms": [
+            "FMA",
+            "FMAB",
+            "Hagaren",
+            "الخيميائي الفولاذي",
+            "אלכימאי המתכת: אחוות אחים",
+            "Full Metal Alchemist: Brotherhood",
+            "钢之炼金术师 FULLMETAL ALCHEMIST",
+            "แขนกล คนแปรธาตุ: บราเธอร์ฮูด",
+            "Stalowy alchemik: Misja braci",
+            "Сталевий алхімік. Братерство",
+            "Стальной алхимик: Братство"
+          ]
+        },
+        {
+          "id": 151807,
+          "title": {
+            "romaji": "Ore dake Level Up na Ken",
+            "english": "Solo Leveling",
+            "native": "俺だけレベルアップな件"
+          },
+          "synonyms": [
+            "나 혼자만 레벨업",
+            "Na Honjaman Level Up",
+            "Solo Leveling: Поднятие уровня в одиночку"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "entity": {
+    "sensor": {
+      "now_playing": {
+        "name": "Сейчас играет"
+      },
+      "continue_watching": {
+        "name": "Продолжить просмотр"
+      },
+      "new_episodes": {
+        "name": "Новые серии"
+      },
+      "following": {
+        "name": "Отслеживаемое"
+      },
+      "library": {
+        "name": "Библиотека"
+      },
+      "recent": {
+        "name": "Недавно просмотренное"
+      },
+      "recommendations": {
+        "name": "Рекомендации"
+      },
+      "selected_anime": {
+        "name": "Выбранное аниме"
+      },
+      "search_results": {
+        "name": "Результаты поиска"
+      },
+      "catalog_results": {
+        "name": "Результаты каталога"
+      },
+      "catalog_filters": {
+        "name": "Фильтры каталога"
+      }
+    },
+    "binary_sensor": {
+      "login": {
+        "name": "Вход",
+        "state": {
+          "on": "Выполнен",
+          "off": "Нужен вход"
+        }
+      }
+    },
+    "switch": {
+      "autoplay": {
+        "name": "Автовоспроизведение"
+      },
+      "skip_openings": {
+        "name": "Пропускать опенинги"
+      },
+      "skip_endings": {
+        "name": "Пропускать эндинги"
+      }
+    },
+    "select": {
+      "default_tv": {
+        "name": "Телевизор по умолчанию"
+      }
+    },
+    "button": {
+      "relogin": {
+        "name": "Обновить вход"
+      },
+      "sync_library": {
+        "name": "Синхронизировать библиотеку"
+      }
+    }
+  }
+}

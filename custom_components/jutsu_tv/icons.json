@@ -1,0 +1,118 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "login": {
+        "default": "mdi:account-off-outline",
+        "state": {
+          "on": "mdi:account-check-outline"
+        }
+      }
+    },
+    "button": {
+      "relogin": {
+        "default": "mdi:login"
+      },
+      "sync_library": {
+        "default": "mdi:sync"
+      }
+    },
+    "select": {
+      "default_tv": {
+        "default": "mdi:television"
+      }
+    },
+    "sensor": {
+      "catalog_filters": {
+        "default": "mdi:filter-variant"
+      },
+      "catalog_results": {
+        "default": "mdi:view-grid-outline"
+      },
+      "continue_watching": {
+        "default": "mdi:history"
+      },
+      "following": {
+        "default": "mdi:bell-ring-outline"
+      },
+      "library": {
+        "default": "mdi:bookshelf"
+      },
+      "new_episodes": {
+        "default": "mdi:new-box"
+      },
+      "now_playing": {
+        "default": "mdi:play-circle-outline"
+      },
+      "recent": {
+        "default": "mdi:clock-outline"
+      },
+      "recommendations": {
+        "default": "mdi:thumb-up-outline"
+      },
+      "search_results": {
+        "default": "mdi:magnify"
+      },
+      "selected_anime": {
+        "default": "mdi:card-text-outline"
+      }
+    },
+    "switch": {
+      "autoplay": {
+        "default": "mdi:play-box-multiple-outline"
+      },
+      "skip_endings": {
+        "default": "mdi:skip-next-outline"
+      },
+      "skip_openings": {
+        "default": "mdi:skip-forward-outline"
+      }
+    }
+  },
+  "services": {
+    "browse_catalog": {
+      "service": "mdi:view-grid-outline"
+    },
+    "command": {
+      "service": "mdi:text-box-outline"
+    },
+    "continue": {
+      "service": "mdi:play-circle-outline"
+    },
+    "follow": {
+      "service": "mdi:bell-ring-outline"
+    },
+    "get_anime": {
+      "service": "mdi:information-outline"
+    },
+    "play": {
+      "service": "mdi:play"
+    },
+    "recommend": {
+      "service": "mdi:thumb-up-outline"
+    },
+    "rematch_artwork": {
+      "service": "mdi:image-search-outline"
+    },
+    "resolve": {
+      "service": "mdi:text-search"
+    },
+    "search": {
+      "service": "mdi:magnify"
+    },
+    "select_anime": {
+      "service": "mdi:card-text-outline"
+    },
+    "set_quality": {
+      "service": "mdi:quality-high"
+    },
+    "switch_target": {
+      "service": "mdi:television-guide"
+    },
+    "sync_library": {
+      "service": "mdi:sync"
+    },
+    "unfollow": {
+      "service": "mdi:bell-off-outline"
+    }
+  }
+}

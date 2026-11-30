@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anime panel (dev)</title>
+  <style>
+    /* Home Assistant's theme variables (dark glass look); ?theme=light for the default light theme */
+    html, body { margin: 0; height: 100%; }
+    body { font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    :root {
+      --primary-color: #5a8dee;
+      --text-primary-color: #ffffff;
+      --primary-text-color: #eef1f6;
+      --secondary-text-color: #a3abb8;
+      --primary-background-color: #0e1117;
+      --card-background-color: rgba(30, 34, 44, 0.9);
+      --lovelace-background: radial-gradient(1200px 700px at 10% -10%, #2a3a66 0%, transparent 60%),
+        radial-gradient(900px 600px at 100% 0%, #3d2a5c 0%, transparent 55%),
+        linear-gradient(180deg, #111522 0%, #0b0d13 100%);
+    }
+    :root[data-theme="light"] {
+      --primary-color: #03a9f4;
+      --text-primary-color: #ffffff;
+      --primary-text-color: #212121;
+      --secondary-text-color: #616161;
+      --primary-background-color: #f4f6fa;
+      --card-background-color: #ffffff;
+      --lovelace-background: linear-gradient(180deg, #eef2f8 0%, #f7f8fb 100%);
+    }
+    jutsu-tv-panel { display: block; height: 100vh; height: 100dvh; }
+  </style>
+</head>
+<body>
+  <jutsu-tv-panel></jutsu-tv-panel>
+  <script type="module">
+    import "../../custom_components/jutsu_tv/frontend/jutsu-tv-panel.js";
+    import { createFakeHass, panelConfig } from "./fake_hass.js";
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("theme") === "light") document.documentElement.dataset.theme = "light";
+    const el = document.querySelector("jutsu-tv-panel");
+    const narrow = () => window.innerWidth < 870;
+    const config = panelConfig(params.get("lang") || "ru");
+    if (params.get("tvs") === "none") Object.assign(config, { targets: [], default_target: "" });
+    el.panel = { url_path: "jutsu-tv", config };
+    el.route = { prefix: "/jutsu-tv", path: "/home" };
+    el.narrow = narrow();
+    window.addEventListener("resize", () => (el.narrow = narrow()));
+    // the dev page lives at /dev/index.html; the panel navigates under /jutsu-tv/… like it does inside HA
+    history.replaceState(null, "", `/jutsu-tv/${params.get("tab") || "home"}${params.get("anime") ? `?anime=${params.get("anime")}` : ""}`);
+    const hass = createFakeHass({ onChange: (h) => (el.hass = h), playing: params.get("player") || "playing", start: params.get("start") || "", login: params.get("login") || "on" });
+    el.hass = hass;
+    window.__hass = () => el.hass;
+    window.addEventListener("hass-toggle-menu", () => console.info("hass-toggle-menu"));
+  </script>
+</body>
+</html>

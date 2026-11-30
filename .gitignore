@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.log
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# a local browser profile and config never live in the repo
+profile/
+config.toml
+tests/unit/fixtures/jutsu/private/
+# local test media for the TV spikes
+spikes/media/
+# panel screenshots: panel/dev/screenshot.py writes them all; a few are committed for review
+panel/dev/out/*
+!panel/dev/out/phone-home.png
+!panel/dev/out/phone-details.png
+!panel/dev/out/phone-catalog.png
+!panel/dev/out/phone-idle-light.png
+!panel/dev/out/desktop-home.png
+!panel/dev/out/desktop-details.png
+.venv-ha/

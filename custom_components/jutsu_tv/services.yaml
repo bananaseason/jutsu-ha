@@ -1,0 +1,290 @@
+command:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    text:
+      required: true
+      example: "watch Frieren in the living room"
+      selector:
+        text:
+    source:
+      required: false
+      default: voice
+      example: voice
+      selector:
+        select:
+          translation_key: command_source
+          options:
+            - voice
+            - dashboard
+            - telegram
+    chat_id:
+      required: false
+      example: "123456789"
+      selector:
+        text:
+
+play:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    anime:
+      required: false
+      example: "Frieren"
+      selector:
+        text:
+    episode_id:
+      required: false
+      example: 4217
+      selector:
+        number:
+          min: 1
+          mode: box
+    episode_path:
+      required: false
+      example: "frieren/season-1/episode-12.html"
+      selector:
+        text:
+    season:
+      required: false
+      example: 2
+      selector:
+        number:
+          min: 1
+          max: 99
+          mode: box
+    episode:
+      required: false
+      example: 5
+      selector:
+        number:
+          min: 1
+          mode: box
+    quality:
+      required: false
+      example: 1080
+      selector:
+        select:
+          options:
+            - "1080"
+            - "720"
+            - "480"
+            - "360"
+    target:
+      required: false
+      example: "Living room"
+      selector:
+        text:
+    from_start:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+continue:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    target:
+      required: false
+      example: "Living room"
+      selector:
+        text:
+
+switch_target:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    target:
+      required: true
+      example: "Bedroom"
+      selector:
+        text:
+
+set_quality:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    quality:
+      required: true
+      example: 720
+      selector:
+        select:
+          options:
+            - "1080"
+            - "720"
+            - "480"
+            - "360"
+    anime:
+      required: false
+      example: "Frieren"
+      selector:
+        text:
+
+follow:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    anime:
+      required: true
+      example: "Frieren"
+      selector:
+        text:
+
+unfollow:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    anime:
+      required: true
+      example: "Frieren"
+      selector:
+        text:
+
+recommend:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    text:
+      required: false
+      example: "a cozy comedy"
+      selector:
+        text:
+    limit:
+      required: false
+      example: 8
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+
+search:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    query:
+      required: true
+      example: "one piece"
+      selector:
+        text:
+
+select_anime:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    slug:
+      required: true
+      example: "sousou-no-frieren"
+      selector:
+        text:
+    episode_path:
+      required: false
+      example: "sousou-no-frieren/episode-12.html"
+      selector:
+        text:
+
+browse_catalog:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    query:
+      required: false
+      example: "genre=action;year=2024;sort=rating;page=2"
+      selector:
+        text:
+
+get_anime:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    slug:
+      required: true
+      example: "sousou-no-frieren"
+      selector:
+        text:
+    season:
+      required: false
+      example: "season-2"
+      selector:
+        text:
+
+sync_library:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    anime:
+      required: false
+      example: "Frieren"
+      selector:
+        text:
+
+rematch_artwork:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    slug:
+      required: true
+      example: "sousou-no-frieren"
+      selector:
+        text:
+
+resolve:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: jutsu_tv
+    query:
+      required: true
+      example: "frieren"
+      selector:
+        text:
+    use_cache:
+      required: false
+      default: true
+      selector:
+        boolean:

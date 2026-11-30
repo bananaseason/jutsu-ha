@@ -1,0 +1,62 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 158898,
+          "format": "TV",
+          "episodes": 27,
+          "seasonYear": 2024,
+          "status": "FINISHED",
+          "averageScore": 74,
+          "meanScore": 74,
+          "popularity": 1375,
+          "genres": [
+            "Action",
+            "Comedy"
+          ],
+          "tags": [],
+          "description": "Synopsis of Yozakura-san Chi no Daisakusen.<br>(Source: test)",
+          "title": {
+            "romaji": "Yozakura-san Chi no Daisakusen",
+            "english": "Mission: Yozakura Family",
+            "native": "夜桜さんちの大作戦"
+          },
+          "synonyms": [
+            "Operation: Yozakura Family",
+            "Операция: Семейка Ёдзакура"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158898.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx158898.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/158898.jpg"
+        },
+        {
+          "id": 2,
+          "format": "TV",
+          "episodes": 13,
+          "seasonYear": 2008,
+          "status": "FINISHED",
+          "averageScore": 66,
+          "meanScore": 66,
+          "popularity": 1002,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Yozakura Quartet.<br>(Source: test)",
+          "title": {
+            "romaji": "Yozakura Quartet",
+            "english": null,
+            "native": "夜桜四重奏"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/2.jpg"
+        }
+      ]
+    }
+  }
+}

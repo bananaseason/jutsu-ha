@@ -1,0 +1,72 @@
+{
+  "entity": {
+    "sensor": {
+      "now_playing": {
+        "name": "Now playing"
+      },
+      "continue_watching": {
+        "name": "Continue watching"
+      },
+      "new_episodes": {
+        "name": "New episodes"
+      },
+      "following": {
+        "name": "Following"
+      },
+      "library": {
+        "name": "Library"
+      },
+      "recent": {
+        "name": "Recent"
+      },
+      "recommendations": {
+        "name": "Recommendations"
+      },
+      "selected_anime": {
+        "name": "Selected anime"
+      },
+      "search_results": {
+        "name": "Search results"
+      },
+      "catalog_results": {
+        "name": "Catalog results"
+      },
+      "catalog_filters": {
+        "name": "Catalog filters"
+      }
+    },
+    "binary_sensor": {
+      "login": {
+        "name": "Sign-in",
+        "state": {
+          "on": "Signed in",
+          "off": "Signed out"
+        }
+      }
+    },
+    "switch": {
+      "autoplay": {
+        "name": "Autoplay"
+      },
+      "skip_openings": {
+        "name": "Skip openings"
+      },
+      "skip_endings": {
+        "name": "Skip endings"
+      }
+    },
+    "select": {
+      "default_tv": {
+        "name": "Default TV"
+      }
+    },
+    "button": {
+      "relogin": {
+        "name": "Refresh sign-in"
+      },
+      "sync_library": {
+        "name": "Sync library"
+      }
+    }
+  }
+}

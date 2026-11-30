@@ -1,0 +1,120 @@
+{
+  "config_subentries": {
+    "channel": {
+      "entry_type": "Notification channel",
+      "initiate_flow": {
+        "user": "Add notification channel",
+        "reconfigure": "Reconfigure notification channel"
+      },
+      "step": {
+        "user": {
+          "title": "Notification channel",
+          "description": "Where should Jutsu TV send messages?",
+          "data": {
+            "kind": "Channel type"
+          },
+          "data_description": {
+            "kind": "A Telegram chat can also be used to control the TV with sentences like \"watch Frieren\". Other targets only receive notifications."
+          }
+        },
+        "reconfigure": {
+          "title": "Notification channel"
+        },
+        "telegram_bot": {
+          "title": "Telegram bot",
+          "description": "Choose the bot set up in Home Assistant's Telegram bot integration.",
+          "data": {
+            "bot_entry_id": "Telegram bot"
+          },
+          "data_description": {
+            "bot_entry_id": "The bot, set up in Home Assistant's Telegram bot integration, that sends the messages."
+          }
+        },
+        "telegram_chat": {
+          "title": "Telegram chat",
+          "description": "Only chats added to the Telegram bot as an **Allowed chat ID** are listed (Settings > Devices & services > Telegram bot). A test message is sent when you save.",
+          "data": {
+            "name": "Name",
+            "chat_id": "Chat",
+            "commands": "Accept commands from this chat"
+          },
+          "data_description": {
+            "name": "Shown on the integration page, for example Anna's chat.",
+            "chat_id": "The chat that gets the messages.",
+            "commands": "Lets this chat control the TV with sentences like \"watch Frieren\" or \"continue\"."
+          }
+        },
+        "notify_entity": {
+          "title": "Notify entity",
+          "description": "Messages are sent as plain text.",
+          "data": {
+            "name": "Name",
+            "entity_id": "Notify entity"
+          },
+          "data_description": {
+            "name": "For example Anna's phone.",
+            "entity_id": "A notify entity, for example your phone's mobile app."
+          }
+        },
+        "notify_service": {
+          "title": "Notify service",
+          "description": "The older notify services are sent plain text with a title.",
+          "data": {
+            "name": "Name",
+            "service": "Notify service"
+          },
+          "data_description": {
+            "name": "For example Anna's phone.",
+            "service": "The service name, with or without notify., for example mobile_app_my_phone. See Developer tools > Actions."
+          }
+        },
+        "kinds": {
+          "title": "What to send",
+          "description": "Choose what this channel receives.",
+          "data": {
+            "kinds": "Notifications"
+          },
+          "data_description": {
+            "kinds": "Tick the notifications this channel should get."
+          }
+        }
+      },
+      "error": {
+        "no_telegram_bot": "Home Assistant has no Telegram bot yet. Add the Telegram bot integration first, then come back.",
+        "chat_not_allowed": "This chat is not an allowed chat of the bot. Add it as an Allowed chat ID in the Telegram bot integration, then try again.",
+        "chat_unreachable": "Telegram did not accept the test message ({error}). Send /start to the bot from this chat and try again.",
+        "chat_in_use": "This chat is already a channel.",
+        "chat_used_elsewhere": "Another Jutsu TV account already uses this chat. A chat can belong to one account only.",
+        "channel_in_use": "This target is already a channel.",
+        "notify_target_missing": "Home Assistant has no such notify target."
+      },
+      "abort": {
+        "no_telegram_bot": "Home Assistant has no Telegram bot yet. Add the Telegram bot integration first, then come back.",
+        "unknown_channel": "This channel has an unknown type. Remove it and add it again.",
+        "reconfigure_successful": "Channel updated."
+      }
+    }
+  },
+  "selector": {
+    "channel_kind": {
+      "options": {
+        "telegram_bot": "Telegram chat",
+        "notify_entity": "Notify entity (phone or other)",
+        "notify_service": "Notify service (legacy)"
+      }
+    },
+    "channel_kinds": {
+      "options": {
+        "new_episode": "New episode of a followed anime",
+        "digest": "Digest after quiet hours",
+        "login": "Sign-in problems",
+        "next_up": "Next up (end of an episode, countdown)",
+        "series_end": "Last released episode watched",
+        "autoplay_failed": "Next episode did not start",
+        "voice_replies": "Replies to voice commands (Telegram only)",
+        "playback_started": "Playback started",
+        "playback_failed": "Playback failed"
+      }
+    }
+  }
+}

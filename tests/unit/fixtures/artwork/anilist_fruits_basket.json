@@ -1,0 +1,56 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 105,
+          "format": "TV",
+          "episodes": 26,
+          "seasonYear": 2001,
+          "status": "FINISHED",
+          "averageScore": 77,
+          "meanScore": 77,
+          "popularity": 1105,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Fruits Basket.<br>(Source: test)",
+          "title": {
+            "romaji": "Fruits Basket",
+            "english": null,
+            "native": "フルーツバスケット"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/105.jpg"
+        },
+        {
+          "id": 105334,
+          "format": "TV",
+          "episodes": 25,
+          "seasonYear": 2019,
+          "status": "FINISHED",
+          "averageScore": 85,
+          "meanScore": 85,
+          "popularity": 1649,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Fruits Basket (2019).<br>(Source: test)",
+          "title": {
+            "romaji": "Fruits Basket (2019)",
+            "english": "Fruits Basket",
+            "native": "フルーツバスケット"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105334.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105334.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/105334.jpg"
+        }
+      ]
+    }
+  }
+}

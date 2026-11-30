@@ -1,0 +1,148 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": false
+      },
+      "media": [
+        {
+          "id": 99263,
+          "format": "TV",
+          "episodes": 25,
+          "seasonYear": 2019,
+          "status": "FINISHED",
+          "averageScore": 76,
+          "meanScore": 75,
+          "popularity": 600000,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Drama",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Betrayal",
+              "rank": 70,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "Naofumi is summoned and betrayed on day one.",
+          "title": {
+            "romaji": "Tate no Yuusha no Nariagari",
+            "english": "The Rising of the Shield Hero",
+            "native": "盾の勇者の成り上がり"
+          },
+          "synonyms": [
+            "Восхождение героя щита"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99263-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx99263-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 21202,
+          "format": "TV",
+          "episodes": 12,
+          "seasonYear": 2019,
+          "status": "FINISHED",
+          "averageScore": 74,
+          "meanScore": 73,
+          "popularity": 150000,
+          "genres": [
+            "Comedy",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Crossover",
+              "rank": 90,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "Four isekai casts meet in one school.",
+          "title": {
+            "romaji": "Isekai Quartet",
+            "english": "Isekai Quartet",
+            "native": "異世界かるてっと"
+          },
+          "synonyms": [
+            "Исекай квартет"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21202-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 97940,
+          "format": "TV",
+          "episodes": 24,
+          "seasonYear": 2021,
+          "status": "FINISHED",
+          "averageScore": 72,
+          "meanScore": 71,
+          "popularity": 190000,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Female Protagonist",
+              "rank": 80,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "A girl reborn as a spider.",
+          "title": {
+            "romaji": "Kumo desu ga, Nani ka?",
+            "english": "So I'm a Spider, So What?",
+            "native": "蜘蛛ですが、なにか？"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97940-x.jpg"
+          },
+          "bannerImage": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,319 @@
+# English texts. Same keys as ru.toml (the locale tests check the key sets match).
+[meta]
+language = "en"
+
+[episode]
+label = "episode {number}"
+label_season = "season {season}, episode {number}"
+label_film = "film {number}"
+
+[rating]
+badge = "★ {rating}"
+
+[target]
+on = "on {name}"  # how a reply says "on this TV" for a TV without its own phrase
+
+[play]
+already = "Already starting, give it a few seconds."
+started = "▶️ {title}, {episode}, from {position}. Playing {target}."
+started_from_start = "▶️ {title}, {episode}. Playing {target}."
+episode = "▶️ {title}, {episode}."
+episode_resume = "▶️ {title}, {episode}, from {position}."
+replaced = "OK, playing {new} instead of {old}."
+continue = "▶️ Continuing: {title}, {episode}, from {position}."
+continue_from_start = "▶️ Continuing: {title}, {episode}."
+nothing_to_continue = "Nothing to continue — tell me what to play."
+no_next = "That was the last available episode of {title}. I will watch for new ones."
+no_prev = "That is the first episode of {title}."
+switch = "▶️ Continuing {target}: {title}, {episode}, from {position}."
+switch_no_seek = "▶️ Continuing {target}: {title}, {episode}, from the start — the TV browser cannot seek."
+switch_nothing = "Nothing is playing right now. Say \"play …\" or \"continue\"."
+switch_same = "Already playing {target}."
+
+[stop]
+done = "⏹ Stopped at {position}. Position saved."
+nothing = "Nothing is playing."
+countdown_cancelled = "OK, not starting the next one."
+
+[pause]
+done = "⏸ Paused."
+nothing = "Nothing is playing."
+
+[seek]
+done = "⏩ Jumped to {position}."
+unsupported = "This player cannot seek (the TV browser) — restart the episode or switch to DLNA."
+failed = "The TV did not seek — try again."
+
+[resume]
+done = "▶️ Playing."
+nothing = "Nothing is paused."
+
+[quality]
+changed = "Quality {quality}p. Restarting from the same position."
+saved = "Quality {quality}p remembered for {title}."
+unknown = "There is no {quality} quality. Options: 1080, 720, 480, 360."
+
+[watching]
+btn = "▶ {title} · {episode}"
+item_next = "{n}. {title} — {episode}"
+item = "{n}. {title} — {episode} ({position})"
+item_queue = "{n}. {title} — {episode} ({progress}%)"
+btn_watched = "✓ watched"
+btn_hide = "hide"
+done_watched = "✓ {title}: marked as watched."
+done_hidden = "{title} removed from the queue."
+footer = " Send a number to play."
+empty = "You are not watching anything yet."
+
+[new]
+header = "New: "
+item = "{n}. {title} — {episode} ({when})"
+item_site = "{n}. {title} — {episode}"
+footer = " Send a number to play."
+empty = "No new episodes."
+
+[follow]
+done = "👀 Following \"{title}\"."
+already = "Already following \"{title}\"."
+undone = "No longer following {title}."
+not_following = "I was not following {title}."
+list = "Following: {titles}."
+empty = "Not following anything yet."
+
+[queue_add]
+hint = "What should I add? For example: add Frieren"
+which = "Which one should I add? {items}  Tap a button or send a number."
+which_buttons = "Found several matches — tap the one to add to «На очереди»."
+btn_candidate = "➕ {title}"
+added = "➕ Added \"{title}\" to «На очереди»: {episode}."
+btn_watch = "▶ Watch"
+btn_undo = "↩ Undo"
+btn_redo = "➕ Add again"
+toast_added = "➕ Added \"{title}\""
+already = "\"{title}\" is already in «На очереди»: {episode}."
+already_progress = "\"{title}\" is already in «На очереди»: {episode} ({progress}%)."
+toast_already = "Already in «На очереди»"
+not_on_home = "jut.su said \"ok\", but \"{title}\" did not show up in «На очереди» on the front page. Have a look on the site — I did not retry anything."
+unconfirmed = "➕ jut.su said \"ok\" to adding \"{title}\", but I could not re-read the front page — check \"what am I watching\" in a bit."
+toast_unconfirmed = "Could not check what was added"
+done = "\"{title}\" is already finished ({watched} of {total} episodes)."
+caught_up = "\"{title}\" is watched up to the latest episode ({watched} of {total} marked: some were skipped)."
+done_ongoing = " When a new episode comes out, jut.su puts it back into «На очереди» by itself."
+done_finished = " jut.su keeps the watch history, so it offers no «На очереди» button for it."
+history = "\"{title}\" is already in your jut.su history ({watched} of {total} watched), so the site does not let me add it to «На очереди». Next: {episode}."
+history_new = "\"{title}\" is already in your jut.su history, so the site does not let me add it to «На очереди». You can start from here: {episode}."
+history_bare = "\"{title}\" is already in your jut.su history, so the site does not let me add it to «На очереди»."
+toast_known = "jut.su will not add it: already in the history"
+undone = "↩ Removed \"{title}\" from «На очереди»."
+undo_gone = "\"{title}\" is not in «На очереди» any more."
+undo_started = "Not removing \"{title}\": you already watched some, and \"Don't show\" also drops the anime from jut.su's tracking of new episodes. If you still want it — \"what am I watching\" and \"hide\"."
+toast_undone = "↩ Removed"
+toast_gone = "It is not there any more"
+toast_undo_refused = "Already watched — not removing"
+confirm = "Add \"{title}\" to «На очереди»?"
+btn_confirm = "➕ Add"
+add_failed = "Could not add \"{title}\": jut.su did not answer. Try again in a bit."
+add_page_changed = "Could not add \"{title}\": jut.su seems to have changed the anime page — its «На очереди» button cannot be read any more. I wrote it to the log."
+undo_failed = "Could not remove \"{title}\": jut.su did not answer. Try again in a bit."
+undo_page_changed = "Could not remove \"{title}\": jut.su seems to have changed the anime page. I wrote it to the log."
+
+[search]
+header = "Found: "
+item = "{n}. {title} ({count} episodes)"
+item_nocount = "{n}. {title}"
+footer = " Send a number or \"play 1\"."
+empty = "Could not find \"{query}\" on jut.su. Try another title or `search …`."
+which = "Which one? {items}"
+which_item = "{n}. {title}"
+
+[pick]
+expired = "That list has expired — repeat the command."
+bad_number = "There is no number {number} in the list."
+
+[autoplay]
+on = "Autoplay on: the next episode will start by itself."
+off = "Autoplay off: I will ask after each episode."
+
+[settings]
+saved = "Saved: {items}."
+item_autoplay = "autoplay {value}"
+item_skip_opening = "skip openings {value}"
+item_skip_ending = "skip endings {value}"
+item_quality = "quality {value}p"
+item_target = "TV — {value}"
+value_on = "on"
+value_off = "off"
+
+[status]
+line = "jut.su session: {login}. TV: {tv}. Last watched: {last}."
+login_ok = "ok"
+login_expired = "login required"
+login_unknown = "not checked"
+tv_playing = "playing {what}"
+tv_paused = "paused ({what})"
+tv_idle = "idle"
+tv_countdown = "next episode starting soon"
+last_none = "nothing"
+last = "{title} {episode}"
+
+[help]
+text = """Commands:
+• play <anime> [episode N] [in the living room] — start
+• continue / next / previous / stop / pause / resume
+• перемотай на 10:00 / вперёд 30 / назад 30 — seek (Russian grammar)
+• quality 720|1080 — change quality
+• what am I watching / recent / new episodes / search <title>
+• catalog [genre] [year] / genres — jut.su selections
+• episodes <anime> — episode list as buttons
+• follow <anime> / unfollow <anime> / following
+• add <anime> — put it into «На очереди» on jut.su
+• autoplay on|off / status / login"""
+
+[end]
+countdown = "Episode finished. Starting {next} in {seconds} s. Say \"stop\" to cancel."
+ask = "Episode finished. Say \"next\" to start {next}."
+last = "That was the last available episode of {title}. I will watch for new ones."
+
+[login]
+expired = "The jut.su session expired. Log in again in the Jutsu TV integration settings — I will continue by myself afterwards."
+no_credentials = "No login and password are stored: log in again in the Jutsu TV integration settings."
+restored = "jut.su login restored, continuing."
+ok = "jut.su session is fine."
+relogin_failed = "Could not log in to jut.su automatically: check the login and password in the Jutsu TV integration settings."
+relogin_pending = "The jut.su session expired, logging in again by myself — retry in a minute."
+relogin_retry = "Logged in to jut.su again, please repeat the command."
+relogin_ok = "Logged in to jut.su."
+relogin_now_failed = "Could not log in to jut.su: check the login and password in the Jutsu TV integration settings."
+
+[error]
+site_down = "jut.su is not responding. I will retry in 5 minutes, or say \"continue\" later."
+gated = "This episode needs Jutsu+. Check the subscription on the site."
+tv_off = "The TV did not wake up. Turn it on and say \"continue\"."
+player_failed = "The TV could not open the video ({quality}p failed too). Position saved, looking into it."
+not_found = "Could not find \"{query}\" on jut.su. Try another title or `search …`."
+no_episode = "{title} has no {episode}."
+unknown_target = "Unknown TV: {target}. Options: {names}."
+no_targets = "No TV is set up: add one in the Jutsu TV integration settings."
+no_sources = "No video sources found for this episode."
+internal = "Something broke: {error}. I will check the logs."
+
+[voice]
+list_sent = "Sent the list to Telegram"
+
+[health]
+repeated_failures = "Anime service: {count} errors in the last hour, latest: {error}."
+# ---------------------------------------------------------------- notifications
+[notify]
+new_episode = "🆕 {title} — episode {episode} is out. Say \"watch {title}\" or tap: /watch_{slug}_{episode}"
+new_episode_season = "🆕 {title} — season {season}, episode {episode} is out. Say \"watch {title}\" or tap: /watch_{slug}_{episode}"
+digest_header = "While it was quiet, new episodes arrived:"
+digest_line = "{n}. {title} — episode {episode} /watch_{slug}_{episode}"
+playback_started = "▶️ {title}, {episode} — {target}."
+playback_failed = "⚠️ Could not start playback: {text}"
+
+# ---------------------------------------------------------------- TV players
+[player]
+no_seek = "the TV browser cannot seek, starting from the beginning"
+https_refused = "the TV DLNA player refuses https URLs; serve http (stream proxy)"
+tv_not_awake = "The TV did not wake up"
+
+# ---------------------------------------------------------------- chat feedback texts
+[ha]
+reply_fallback = "Sorry, I did not get that."
+callback_ok = "✓"
+callback_play = "▶ Starting…"
+deeplink_bad = "Bad link. Expected /watch_<anime>_<episode>."
+
+# ---------------------------------------------------------------- library, recent, chat lists
+[library]
+open_failed = "Could not open the card: jut.su did not return the anime page."
+season = "Season {number}"
+episodes = "Episodes"
+films = "Films"
+groups_header = "{title}: pick a season ({watched} of {total} episodes watched)."
+groups_header_arcs = "{title}: pick an arc ({watched} of {total} episodes watched)."
+group_button = "{label} · {watched}/{count}"
+group_done = "✓ {label}"
+page_header = "{title} — {label}, episodes {first}–{last} of {count}. ✓ watched, ▶ current."
+mark_watched = "✓ {number}"
+mark_current = "▶ {number}"
+mark_plain = "{number}"
+btn_prev = "◀ back"
+btn_next = "more ▶"
+btn_page = "{page}/{pages}"
+btn_groups = "↩ seasons"
+no_anime = "Which anime? Say «episodes <title>»."
+no_episodes = "«{title}» has no episode list yet."
+toast_play = "▶ {episode}"
+expired = "This button is out of date — repeat the command."
+episode_missing = "I could not find that episode."
+
+[recent]
+header = "Recent: "
+item = "{title} — {episode} ({progress}%, {when})"
+item_done = "{title} — {episode} (watched, {when})"
+footer = " Tap ▶ to continue."
+empty = "You have not watched anything yet."
+btn = "▶ continue: {title}"
+
+[sync]
+one = "Synced «{title}» with jut.su: {watched} of {total} watched, {marked} new marks."
+all = "Synced {count} anime with jut.su, new watched marks: {marked}."
+nothing = "Nothing to sync yet: follow an anime or watch something."
+login = "jut.su login needed — sync skipped."
+failed = "Could not sync «{title}»: jut.su is not answering."
+
+# ---------------------------------------------------------------- catalog
+[catalog]
+header = "Catalog: {what} · {order} · page {page}"
+all = "all anime"
+item = "{n}. {title} — {blurb}"
+btn_watch = "▶ {title}"
+btn_info = "ℹ details"
+btn_page = "page {page}"
+empty = "Nothing in the catalog for: {what}. Try another genre or year."
+genres_header = "Catalog genres and themes. Tap one for a selection, or type e.g. \"catalog action 2025 by name\"."
+blurb_episodes = "{count} episodes"
+blurb_films = "{count} film(s)"
+ongoing = "ongoing"
+
+# ---------------------------------------------------------------- AI recommendations
+[recommend]
+help = "• recommend <what you feel like> / what to watch — picks by AniList ratings (buttons: watch, more, hide)"
+header = "Picked for «{request}»:"
+header_default = "Picked for you:"
+card = "{n}. {title} {facts}"
+footer = "Tap ▶ to start episode 1; «hide» = never suggest it again."
+btn_watch = "▶ {title}"
+btn_hide = "hide"
+btn_more = "more"
+why_default = "Genres: {genres}."
+episodes_one = "{count} episode"
+episodes_few = "{count} episodes"
+episodes_many = "{count} episodes"
+empty = "Nothing you have not watched matches that. Try something simpler, e.g. «recommend a comedy»."
+more_empty = "No more matches."
+unavailable = "Could not reach the ratings database (AniList). Try again later."
+disabled = "Recommendations are switched off in the settings."
+hidden = "Hidden «{title}» — it will not be suggested again."
+toast_hidden = "Hidden"
+unknown = "Could not find that episode of «{title}»."
+
+# ---------------------------------------------------------------- details card: tile tap / «ℹ details»
+[details]
+title = "{title}"
+title_other = " ({other})"
+genres = "Genres: {genres}"
+watched = "Watched {watched} of {count}"
+current = "now: {episode}"
+episodes_one = "{count} episode"
+episodes_few = "{count} episodes"
+episodes_many = "{count} episodes"
+status_ongoing = "Ongoing"
+status_finished = "Finished"
+btn_info = "ℹ details"
+btn_info_short = "ℹ"
+btn_watch = "▶ watch"
+btn_continue_ep = "▶ continue · {episode}"
+btn_start = "⏮ from the start"
+btn_episodes = "☰ episodes"

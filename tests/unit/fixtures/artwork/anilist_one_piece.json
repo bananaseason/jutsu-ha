@@ -1,0 +1,57 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 21,
+          "format": "TV",
+          "episodes": null,
+          "seasonYear": 1999,
+          "status": "RELEASING",
+          "averageScore": 88,
+          "meanScore": 87,
+          "popularity": 389002,
+          "genres": ["Action", "Adventure", "Comedy", "Drama", "Fantasy"],
+          "tags": [
+            {"name": "Shounen", "rank": 96, "isMediaSpoiler": false},
+            {"name": "Pirates", "rank": 94, "isMediaSpoiler": false}
+          ],
+          "description": "Gold Roger was known as the Pirate King.<br>Now Monkey D. Luffy sets out to find his treasure.",
+          "title": {"romaji": "ONE PIECE", "english": "ONE PIECE", "native": "ONE PIECE"},
+          "synonyms": ["ワンピース", "Ван Пис", "海贼王", "원피스", "OP"],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-YCDoj1EkAxFn.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-YCDoj1EkAxFn.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+        },
+        {
+          "id": 141902,
+          "format": "MOVIE",
+          "episodes": 1,
+          "seasonYear": 2022,
+          "title": {"romaji": "ONE PIECE FILM: RED", "english": "ONE PIECE FILM: RED", "native": "ONE PIECE FILM RED"},
+          "synonyms": ["One Piece Film Red"],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-film-red.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141902-film-red.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/141902-film-red.jpg"
+        },
+        {
+          "id": 106355,
+          "format": "MOVIE",
+          "episodes": 1,
+          "seasonYear": 2019,
+          "title": {"romaji": "ONE PIECE STAMPEDE", "english": "ONE PIECE: STAMPEDE", "native": "ONE PIECE STAMPEDE"},
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106355-stampede.jpg",
+            "large": null
+          },
+          "bannerImage": null
+        }
+      ]
+    }
+  }
+}

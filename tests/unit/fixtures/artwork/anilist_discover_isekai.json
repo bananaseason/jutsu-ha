@@ -1,0 +1,292 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": true
+      },
+      "media": [
+        {
+          "id": 108632,
+          "format": "TV",
+          "episodes": 25,
+          "seasonYear": 2020,
+          "status": "FINISHED",
+          "averageScore": 86,
+          "meanScore": 85,
+          "popularity": 330000,
+          "genres": [
+            "Drama",
+            "Fantasy",
+            "Psychological",
+            "Thriller"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Time Loop",
+              "rank": 88,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "Subaru and Emilia return to the mansion.",
+          "title": {
+            "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
+            "english": "Re:ZERO -Starting Life in Another World- Season 2",
+            "native": "Re:ゼロから始める異世界生活 2nd season"
+          },
+          "synonyms": [
+            "Re: Жизнь с нуля в другом мире 2"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108632-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 21355,
+          "format": "TV",
+          "episodes": 25,
+          "seasonYear": 2016,
+          "status": "FINISHED",
+          "averageScore": 83,
+          "meanScore": 82,
+          "popularity": 790000,
+          "genres": [
+            "Drama",
+            "Fantasy",
+            "Psychological",
+            "Thriller"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Time Loop",
+              "rank": 90,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "Natsuki Subaru, a NEET, is summoned to another world.<br><br>(Source: Crunchyroll)",
+          "title": {
+            "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu",
+            "english": "Re:ZERO -Starting Life in Another World-",
+            "native": "Re:ゼロから始める異世界生活"
+          },
+          "synonyms": [
+            "Re: Жизнь с нуля в другом мире",
+            "ReZero"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21355-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 108465,
+          "format": "TV",
+          "episodes": 11,
+          "seasonYear": 2021,
+          "status": "FINISHED",
+          "averageScore": 83,
+          "meanScore": 82,
+          "popularity": 420000,
+          "genres": [
+            "Drama",
+            "Ecchi",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Reincarnation",
+              "rank": 95,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "A 34-year-old NEET dies and is reborn as Rudeus.",
+          "title": {
+            "romaji": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+            "english": "Mushoku Tensei: Jobless Reincarnation",
+            "native": "無職転生 ～異世界行ったら本気だす～"
+          },
+          "synonyms": [
+            "Реинкарнация безработного"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108465-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 30831,
+          "format": "TV",
+          "episodes": 10,
+          "seasonYear": 2016,
+          "status": "FINISHED",
+          "averageScore": 80,
+          "meanScore": 80,
+          "popularity": 700000,
+          "genres": [
+            "Adventure",
+            "Comedy",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Parody",
+              "rank": 80,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "Kazuma dies in a silly accident and gets a goddess as his companion.",
+          "title": {
+            "romaji": "Kono Subarashii Sekai ni Shukufuku wo!",
+            "english": "KonoSuba: God's Blessing on This Wonderful World!",
+            "native": "この素晴らしい世界に祝福を！"
+          },
+          "synonyms": [
+            "Коносуба",
+            "Благословение этому прекрасному миру"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30831-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx30831-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 101280,
+          "format": "TV",
+          "episodes": 24,
+          "seasonYear": 2018,
+          "status": "FINISHED",
+          "averageScore": 80,
+          "meanScore": 79,
+          "popularity": 650000,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Reincarnation",
+              "rank": 92,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "A man reincarnated as a slime.",
+          "title": {
+            "romaji": "Tensei shitara Slime Datta Ken",
+            "english": "That Time I Got Reincarnated as a Slime",
+            "native": "転生したらスライムだった件"
+          },
+          "synonyms": [
+            "О моём перерождении в слизь"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101280-x.jpg"
+          },
+          "bannerImage": null
+        },
+        {
+          "id": 29803,
+          "format": "TV",
+          "episodes": 13,
+          "seasonYear": 2015,
+          "status": "FINISHED",
+          "averageScore": 78,
+          "meanScore": 77,
+          "popularity": 600000,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Fantasy"
+          ],
+          "tags": [
+            {
+              "name": "Isekai",
+              "rank": 100,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Fantasy",
+              "rank": 70,
+              "isMediaSpoiler": false
+            },
+            {
+              "name": "Video Games",
+              "rank": 85,
+              "isMediaSpoiler": false
+            }
+          ],
+          "description": "A player is trapped in his favourite game as the lich Ainz.",
+          "title": {
+            "romaji": "Overlord",
+            "english": "Overlord",
+            "native": "オーバーロード"
+          },
+          "synonyms": [
+            "Повелитель"
+          ],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx29803-x.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx29803-x.jpg"
+          },
+          "bannerImage": null
+        }
+      ]
+    }
+  }
+}

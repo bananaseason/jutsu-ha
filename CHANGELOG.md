@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-11-30
+
+First public release.
+
+### Added
+- Config flow with your own jut.su login, reauthentication and reconfiguration; options for language, quality, the
+  panel, autoplay countdown, stream base URL, quiet hours, library sync and an optional conversation agent.
+- TVs as config subentries: DLNA / UPnP direct (LG webOS, Samsung, Sony Bravia and other renderers), Google Cast, and
+  any media player that opens a URL, with automatic method selection and a stream proxy inside Home Assistant.
+- Progress written to jut.su like the site's player, autoplay of the next episode (TV-side playlist on DLNA), skipping
+  openings and endings with the site's timecodes.
+- The «Anime» sidebar panel: queue, new episodes, recommendations, catalogue, search, details card, player bar.
+- Notification channels as config subentries: Telegram (with chat commands and buttons) and Home Assistant notify
+  targets, each with its own choice of notifications; quiet hours and a daily digest.
+- Entities: media player with browse and search, sensors, switches, a TV selector, buttons; actions with response
+  data; diagnostics with secrets redacted; English and Russian translations.
+- A Repairs issue «Add a TV» (and the same hint on the panel's Home tab) until the account has a TV; a hint on Home
+  when the jut.su session is signed out.
+- The `target` field of the actions takes a TV's name as shown in the integration (case-insensitive) as well as its key.
+- Sentence-trigger recipe for Assist, a complete Russian README (`README.ru.md`), per-brand "add this first" table.
+- Entity names read as labels: the sign-in binary sensor (no device class, states "Signed in" / "Signed out") and the
+  button "Refresh sign-in"; the panel's data sensors are in the Diagnostic group.
+- Russian texts address the user formally («вы») in the Home Assistant UI, the panel and the docs; one term each for
+  autoplay (Автовоспроизведение), catalog (Каталог) and the DLNA device. The Telegram bot keeps its informal tone.
+- Every form field has an explanation; the sidebar title defaults to «Аниме» in Russian.

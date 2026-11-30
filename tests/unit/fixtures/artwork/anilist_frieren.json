@@ -1,0 +1,33 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 154587,
+          "format": "TV",
+          "episodes": 28,
+          "seasonYear": 2023,
+          "status": "FINISHED",
+          "averageScore": 91,
+          "meanScore": 90,
+          "popularity": 412345,
+          "genres": ["Adventure", "Drama", "Fantasy"],
+          "tags": [
+            {"name": "Elf", "rank": 89, "isMediaSpoiler": false},
+            {"name": "Travel", "rank": 84, "isMediaSpoiler": false},
+            {"name": "Female Protagonist", "rank": 80, "isMediaSpoiler": false},
+            {"name": "Ending Twist", "rank": 95, "isMediaSpoiler": true}
+          ],
+          "description": "The demon king has been defeated, and the victorious hero party returns home before disbanding.<br><br>Frieren, the elven mage, is long-lived: decades pass for her like days.<br>(Source: Crunchyroll)",
+          "title": {"romaji": "Sousou no Frieren", "english": "Frieren: Beyond Journey's End", "native": "葬送のフリーレン"},
+          "synonyms": ["Frieren at the Funeral", "Провожающая в последний путь Фрирен"],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-frieren.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-frieren.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-frieren.jpg"
+        }
+      ]
+    }
+  }
+}

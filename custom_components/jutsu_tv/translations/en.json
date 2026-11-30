@@ -1,0 +1,805 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This jut.su account is already set up.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Account details updated.",
+      "wrong_account": "These credentials belong to a different jut.su account. Sign in with the account this entry was created for."
+    },
+    "error": {
+      "blocked": "jut.su asked for a browser check and blocked the request. Try again in a few minutes. If it keeps happening, sign in to jut.su in a browser on this network once.",
+      "cannot_connect": "Cannot reach jut.su. Check the internet connection and try again later.",
+      "invalid_auth": "Wrong login or password.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "The current password of this jut.su account."
+        },
+        "description": "Home Assistant cannot sign in to jut.su as {username} (the password may have changed). Enter the current password.",
+        "title": "Sign in again"
+      },
+      "reconfigure": {
+        "data": {
+          "password": "Password",
+          "username": "Username"
+        },
+        "data_description": {
+          "password": "Stored in Home Assistant and sent only to jut.su.",
+          "username": "The name you use to sign in on jut.su."
+        },
+        "description": "Enter the login and password of the same jut.su account.",
+        "title": "Change account details"
+      },
+      "user": {
+        "data": {
+          "password": "Password",
+          "username": "Username"
+        },
+        "data_description": {
+          "password": "Stored in Home Assistant and sent only to jut.su.",
+          "username": "The name you use to sign in on jut.su."
+        },
+        "description": "Use the login and password of your jut.su account. They are stored in Home Assistant and used only to sign in to jut.su. A Jutsu+ subscription is needed for most episodes. Next, add a TV on the integration page.",
+        "title": "Sign in to jut.su"
+      }
+    }
+  },
+  "config_subentries": {
+    "channel": {
+      "abort": {
+        "no_telegram_bot": "Home Assistant has no Telegram bot yet. Add the Telegram bot integration first, then come back.",
+        "reconfigure_successful": "Channel updated.",
+        "unknown_channel": "This channel has an unknown type. Remove it and add it again."
+      },
+      "entry_type": "Notification channel",
+      "error": {
+        "channel_in_use": "This target is already a channel.",
+        "chat_in_use": "This chat is already a channel.",
+        "chat_not_allowed": "This chat is not an allowed chat of the bot. Add it as an Allowed chat ID in the Telegram bot integration, then try again.",
+        "chat_unreachable": "Telegram did not accept the test message ({error}). Send /start to the bot from this chat and try again.",
+        "chat_used_elsewhere": "Another Jutsu TV account already uses this chat. A chat can belong to one account only.",
+        "no_telegram_bot": "Home Assistant has no Telegram bot yet. Add the Telegram bot integration first, then come back.",
+        "notify_target_missing": "Home Assistant has no such notify target."
+      },
+      "initiate_flow": {
+        "reconfigure": "Reconfigure notification channel",
+        "user": "Add notification channel"
+      },
+      "step": {
+        "kinds": {
+          "data": {
+            "kinds": "Notifications"
+          },
+          "data_description": {
+            "kinds": "Tick the notifications this channel should get."
+          },
+          "description": "Choose what this channel receives.",
+          "title": "What to send"
+        },
+        "notify_entity": {
+          "data": {
+            "entity_id": "Notify entity",
+            "name": "Name"
+          },
+          "data_description": {
+            "entity_id": "A notify entity, for example your phone's mobile app.",
+            "name": "For example Anna's phone."
+          },
+          "description": "Messages are sent as plain text.",
+          "title": "Notify entity"
+        },
+        "notify_service": {
+          "data": {
+            "name": "Name",
+            "service": "Notify service"
+          },
+          "data_description": {
+            "name": "For example Anna's phone.",
+            "service": "The service name, with or without notify., for example mobile_app_my_phone. See Developer tools > Actions."
+          },
+          "description": "The older notify services are sent plain text with a title.",
+          "title": "Notify service"
+        },
+        "reconfigure": {
+          "title": "Notification channel"
+        },
+        "telegram_bot": {
+          "data": {
+            "bot_entry_id": "Telegram bot"
+          },
+          "data_description": {
+            "bot_entry_id": "The bot, set up in Home Assistant's Telegram bot integration, that sends the messages."
+          },
+          "description": "Choose the bot set up in Home Assistant's Telegram bot integration.",
+          "title": "Telegram bot"
+        },
+        "telegram_chat": {
+          "data": {
+            "chat_id": "Chat",
+            "commands": "Accept commands from this chat",
+            "name": "Name"
+          },
+          "data_description": {
+            "chat_id": "The chat that gets the messages.",
+            "commands": "Lets this chat control the TV with sentences like \"watch Frieren\" or \"continue\".",
+            "name": "Shown on the integration page, for example Anna's chat."
+          },
+          "description": "Only chats added to the Telegram bot as an **Allowed chat ID** are listed (Settings > Devices & services > Telegram bot). A test message is sent when you save.",
+          "title": "Telegram chat"
+        },
+        "user": {
+          "data": {
+            "kind": "Channel type"
+          },
+          "data_description": {
+            "kind": "A Telegram chat can also be used to control the TV with sentences like \"watch Frieren\". Other targets only receive notifications."
+          },
+          "description": "Where should Jutsu TV send messages?",
+          "title": "Notification channel"
+        }
+      }
+    },
+    "target": {
+      "abort": {
+        "already_configured": "This media player is already added as a TV.",
+        "reconfigure_successful": "TV updated."
+      },
+      "entry_type": "TV",
+      "error": {
+        "media_player_in_use": "This media player is already added as another TV.",
+        "name_required": "Enter a name.",
+        "no_dlna_renderer": "No DLNA renderer found for this player. Turn the TV on, wait a minute and retry, or pick another method.",
+        "not_webostv": "The LG browser method needs a player from the LG webOS TV integration. Pick Auto or DLNA.",
+        "room_in_use": "The word \"{word}\" already belongs to {tv}.",
+        "script_not_found": "That script does not exist."
+      },
+      "initiate_flow": {
+        "reconfigure": "Reconfigure TV",
+        "user": "Add TV"
+      },
+      "step": {
+        "lg": {
+          "data": {
+            "lg_home_app": "App to open after the browser player stops",
+            "lg_leave_browser": "Close the TV browser first"
+          },
+          "data_description": {
+            "lg_home_app": "The id of an LG app, for example com.webos.app.home (the home screen). Only used when the TV plays through its browser. Empty: stay where it is.",
+            "lg_leave_browser": "The webOS browser in front blocks DLNA playback. Only the browser is closed; other apps stay."
+          },
+          "description": "Two options for LG webOS TVs.",
+          "title": "LG webOS"
+        },
+        "reconfigure": {
+          "data": {
+            "default": "Default TV",
+            "in_phrase": "Phrase for replies",
+            "media_player": "Media player",
+            "method": "Playback method",
+            "name": "Name",
+            "words": "Room names in commands"
+          },
+          "data_description": {
+            "default": "Used when a command names no room. Only one TV can be the default; the first TV you add is the default automatically.",
+            "in_phrase": "How replies say \"on this TV\", for example \"in the living room\". Empty uses the name.",
+            "media_player": "The TV's media player entity in Home Assistant.",
+            "method": "Auto picks by the player's integration. DLNA: best for LG, Samsung, Sony and other TVs that show up as a DLNA renderer; seek and a TV-side next-episode queue. Cast: Chromecast and Google TV. LG browser: last resort for LG, no seek. Any player (play_media): Kodi, Roku and anything that opens a link.",
+            "name": "Shown in the panel and in messages, for example Living room.",
+            "words": "How you name this room in a command, for example living room, lounge. Add them one at a time. Add the Russian forms too if you give Russian commands: гостиной, зале."
+          },
+          "description": "Choose the TV's media player. If it is not in the list, add the TV to Home Assistant first.",
+          "sections": {
+            "advanced": {
+              "data": {
+                "dlna_location": "Device description URL",
+                "dlna_udn": "Renderer ID (UDN)"
+              },
+              "data_description": {
+                "dlna_location": "Overrides the discovery with a fixed device description address.",
+                "dlna_udn": "The UPnP device ID Home Assistant sees for this TV. It is used to find the TV again when its address or port changes."
+              },
+              "description": "Filled in by itself when the TV is found. Change only if Jutsu TV says it cannot find the TV.",
+              "name": "Advanced: DLNA"
+            },
+            "power": {
+              "data": {
+                "before_start_script": "Script before start",
+                "power_entity": "Power entity",
+                "turn_on": "Turn the TV on before playing"
+              },
+              "data_description": {
+                "before_start_script": "Runs before every start and is awaited: turn the amplifier on, stop the radio, send Wake-on-LAN. A failing script is logged and the start goes on.",
+                "power_entity": "Tells whether the TV is really on. Choose one when the player entity reads off while the TV is on (a Chromecast after a stop). Autoplay never wakes a TV this entity reports as off.",
+                "turn_on": "Uses the player's turn on action when the TV is off. Never used by autoplay."
+              },
+              "name": "Power and preparation"
+            }
+          },
+          "title": "Change TV"
+        },
+        "user": {
+          "data": {
+            "default": "Default TV",
+            "in_phrase": "Phrase for replies",
+            "media_player": "Media player",
+            "method": "Playback method",
+            "name": "Name",
+            "words": "Room names in commands"
+          },
+          "data_description": {
+            "default": "Used when a command names no room. Only one TV can be the default; the first TV you add is the default automatically.",
+            "in_phrase": "How replies say \"on this TV\", for example \"in the living room\". Empty uses the name.",
+            "media_player": "The TV's media player entity in Home Assistant.",
+            "method": "Auto picks by the player's integration. DLNA: best for LG, Samsung, Sony and other TVs that show up as a DLNA renderer; seek and a TV-side next-episode queue. Cast: Chromecast and Google TV. LG browser: last resort for LG, no seek. Any player (play_media): Kodi, Roku and anything that opens a link.",
+            "name": "Shown in the panel and in messages, for example Living room.",
+            "words": "How you name this room in a command, for example living room, lounge. Add them one at a time. Add the Russian forms too if you give Russian commands: гостиной, зале."
+          },
+          "description": "Choose the TV's media player. If it is not in the list, add the TV to Home Assistant first.",
+          "sections": {
+            "advanced": {
+              "data": {
+                "dlna_location": "Device description URL",
+                "dlna_udn": "Renderer ID (UDN)"
+              },
+              "data_description": {
+                "dlna_location": "Overrides the discovery with a fixed device description address.",
+                "dlna_udn": "The UPnP device ID Home Assistant sees for this TV. It is used to find the TV again when its address or port changes."
+              },
+              "description": "Filled in by itself when the TV is found. Change only if Jutsu TV says it cannot find the TV.",
+              "name": "Advanced: DLNA"
+            },
+            "power": {
+              "data": {
+                "before_start_script": "Script before start",
+                "power_entity": "Power entity",
+                "turn_on": "Turn the TV on before playing"
+              },
+              "data_description": {
+                "before_start_script": "Runs before every start and is awaited: turn the amplifier on, stop the radio, send Wake-on-LAN. A failing script is logged and the start goes on.",
+                "power_entity": "Tells whether the TV is really on. Choose one when the player entity reads off while the TV is on (a Chromecast after a stop). Autoplay never wakes a TV this entity reports as off.",
+                "turn_on": "Uses the player's turn on action when the TV is off. Never used by autoplay."
+              },
+              "name": "Power and preparation"
+            }
+          },
+          "title": "Add a TV"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "login": {
+        "name": "Sign-in",
+        "state": {
+          "off": "Signed out",
+          "on": "Signed in"
+        }
+      }
+    },
+    "button": {
+      "relogin": {
+        "name": "Refresh sign-in"
+      },
+      "sync_library": {
+        "name": "Sync library"
+      }
+    },
+    "select": {
+      "default_tv": {
+        "name": "Default TV"
+      }
+    },
+    "sensor": {
+      "catalog_filters": {
+        "name": "Catalog filters"
+      },
+      "catalog_results": {
+        "name": "Catalog results"
+      },
+      "continue_watching": {
+        "name": "Continue watching"
+      },
+      "following": {
+        "name": "Following"
+      },
+      "library": {
+        "name": "Library"
+      },
+      "new_episodes": {
+        "name": "New episodes"
+      },
+      "now_playing": {
+        "name": "Now playing"
+      },
+      "recent": {
+        "name": "Recent"
+      },
+      "recommendations": {
+        "name": "Recommendations"
+      },
+      "search_results": {
+        "name": "Search results"
+      },
+      "selected_anime": {
+        "name": "Selected anime"
+      }
+    },
+    "switch": {
+      "autoplay": {
+        "name": "Autoplay"
+      },
+      "skip_endings": {
+        "name": "Skip endings"
+      },
+      "skip_openings": {
+        "name": "Skip openings"
+      }
+    }
+  },
+  "exceptions": {
+    "anime_required": {
+      "message": "Name an anime."
+    },
+    "auth_failed": {
+      "message": "jut.su rejected the login or password."
+    },
+    "cannot_connect": {
+      "message": "Cannot reach jut.su."
+    },
+    "cannot_play": {
+      "message": "Cannot play {media_id}."
+    },
+    "config_invalid": {
+      "message": "The configuration is invalid: {error}"
+    },
+    "entry_not_found": {
+      "message": "No Jutsu TV account with the id {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "The Jutsu TV account {entry} is not loaded."
+    },
+    "invalid_quality": {
+      "message": "{quality} is not a video quality. Use one of: {known}."
+    },
+    "limit_range": {
+      "message": "The number of picks must be between 1 and {maximum}."
+    },
+    "no_entry": {
+      "message": "No Jutsu TV account is set up."
+    },
+    "nothing_to_play": {
+      "message": "Nothing to play: the media id is empty."
+    },
+    "play_from_start_needs_episode_id": {
+      "message": "from_start goes with an episode_id."
+    },
+    "play_numbers_need_anime": {
+      "message": "Season and episode go with an anime title."
+    },
+    "play_one_of": {
+      "message": "Name exactly one of anime, episode_id or episode_path."
+    },
+    "query_required": {
+      "message": "The query is empty."
+    },
+    "several_entries": {
+      "message": "Several Jutsu TV accounts are set up: pass config_entry_id."
+    },
+    "slug_required": {
+      "message": "The slug is empty."
+    },
+    "text_required": {
+      "message": "The text is empty."
+    },
+    "unknown_target": {
+      "message": "No TV named {target}. Known TVs: {known}."
+    },
+    "unknown_tv": {
+      "message": "No TV named {tv}. The TVs are: {known}."
+    }
+  },
+  "issues": {
+    "no_tv": {
+      "description": "Jutsu TV needs a TV to play on. Open the integration page and choose **Add TV**.",
+      "title": "Add a TV"
+    },
+    "stream_url_https": {
+      "description": "Home Assistant's internal URL is {url}. Some TVs, LG webOS among them, cannot play video from an https address. Set the stream address in the integration's options to a plain http one, for example http://192.0.2.10:8123.",
+      "title": "The stream address is https"
+    },
+    "target_entity_missing": {
+      "description": "The entity {entity_id} of the TV {target} does not exist any more. Reconfigure the TV and choose its media player again.",
+      "title": "{target}: the media player is gone"
+    },
+    "telegram_bot_missing": {
+      "description": "The Telegram bot of the notification channel {channel} was removed. Delete the channel or add the bot again and reconfigure the channel.",
+      "title": "{channel}: the Telegram bot is gone"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Saving reloads the integration. If an episode is playing, the reload waits until it ends.",
+        "sections": {
+          "ai": {
+            "data": {
+              "conversation_agent": "Assistant for titles and wishes",
+              "default_query": "Daily recommendation request",
+              "recommendations": "Recommendations"
+            },
+            "data_description": {
+              "conversation_agent": "A conversation agent that picks the right title when several match and reads recommendation wishes. Empty: simple matching only.",
+              "default_query": "The request that fills the For you row once a day.",
+              "recommendations": "Builds the For you row and the recommend command from AniList ratings."
+            },
+            "name": "Recommendations and assistant"
+          },
+          "general": {
+            "data": {
+              "locale": "Language",
+              "panel_title": "Sidebar title",
+              "panel_url_path": "Panel path",
+              "show_panel": "Show in the sidebar"
+            },
+            "data_description": {
+              "locale": "Language of replies, notifications and the panel. Titles stay in Russian.",
+              "panel_title": "The name in the sidebar. Empty uses the default for the language (Anime). Changing the path or the title needs a page reload.",
+              "panel_url_path": "The address of the panel, for example jutsu-tv. Changing the path or the title needs a page reload.",
+              "show_panel": "Adds the Anime panel to the sidebar."
+            },
+            "name": "General and panel"
+          },
+          "library": {
+            "data": {
+              "sync_time": "Library sync time"
+            },
+            "data_description": {
+              "sync_time": "When the watched marks are copied from jut.su every day. Use the Sync button for an immediate run."
+            },
+            "name": "Library"
+          },
+          "notifications": {
+            "data": {
+              "check_interval_min": "Check followed anime every",
+              "quiet_end": "Quiet hours end",
+              "quiet_start": "Quiet hours start"
+            },
+            "data_description": {
+              "check_interval_min": "How often jut.su is asked about new episodes. Low values risk a block.",
+              "quiet_end": "When the waiting messages are sent as one digest.",
+              "quiet_start": "New episode messages wait until the quiet hours are over."
+            },
+            "name": "Notifications"
+          },
+          "playback": {
+            "data": {
+              "autoplay_countdown_s": "Countdown before the next episode",
+              "default_quality": "Quality",
+              "stream_base_url": "Stream address"
+            },
+            "data_description": {
+              "autoplay_countdown_s": "0 starts the next episode at once and silently. Above 0, channels that get \"next episode\" messages receive one with a Stop button first.",
+              "default_quality": "The highest quality to open. When the site has no such quality, the next one down is used. A quality chosen for one anime is remembered for it.",
+              "stream_base_url": "The address the TV uses to reach Home Assistant for the video, for example http://192.0.2.10:8123 (Settings > System > Network). Use Home Assistant's own port, not a reverse proxy's. Empty uses the internal URL. If Home Assistant is only reachable over https, some TVs, LG webOS among them, cannot play: enter a plain http address here."
+            },
+            "name": "Playback"
+          }
+        },
+        "title": "Jutsu TV options"
+      }
+    }
+  },
+  "selector": {
+    "channel_kind": {
+      "options": {
+        "notify_entity": "Notify entity (phone or other)",
+        "notify_service": "Notify service (legacy)",
+        "telegram_bot": "Telegram chat"
+      }
+    },
+    "channel_kinds": {
+      "options": {
+        "autoplay_failed": "Next episode did not start",
+        "digest": "Digest after quiet hours",
+        "login": "Sign-in problems",
+        "new_episode": "New episode of a followed anime",
+        "next_up": "Next up (end of an episode, countdown)",
+        "playback_failed": "Playback failed",
+        "playback_started": "Playback started",
+        "series_end": "Last released episode watched",
+        "voice_replies": "Replies to voice commands (Telegram only)"
+      }
+    },
+    "command_source": {
+      "options": {
+        "dashboard": "Panel",
+        "telegram": "Telegram",
+        "voice": "Voice (Assist)"
+      }
+    },
+    "target_method": {
+      "options": {
+        "auto": "Auto",
+        "cast": "Cast",
+        "dlna": "DLNA",
+        "play_media": "Any player (play_media)",
+        "webos_browser": "LG browser (webOS)"
+      }
+    }
+  },
+  "services": {
+    "browse_catalog": {
+      "description": "Loads a page of the jut.su catalog onto the catalog results sensor.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "query": {
+          "description": "Filters as text: genre=action,comedy;type=school;year=2024;sort=rating;page=2;q=words. Every part is optional.",
+          "name": "Query"
+        }
+      },
+      "name": "Browse the catalog"
+    },
+    "command": {
+      "description": "Runs a text command as if it were said or typed in the chat: \"watch Frieren\", \"continue\", \"stop\", \"next episode\". The reply is returned as response data.",
+      "fields": {
+        "chat_id": {
+          "description": "Only for commands that came from Telegram: the chat that gets the reply.",
+          "name": "Chat ID"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "source": {
+          "description": "Where the command comes from. A voice command's reply is also posted to a connected Telegram chat.",
+          "name": "Source"
+        },
+        "text": {
+          "description": "The command.",
+          "name": "Text"
+        }
+      },
+      "name": "Run a text command"
+    },
+    "continue": {
+      "description": "Continues the anime watched last from the point where you stopped.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "target": {
+          "description": "The TV to play on: its name as shown in the integration, for example Living room. Empty: the default TV.",
+          "name": "TV"
+        }
+      },
+      "name": "Continue watching"
+    },
+    "follow": {
+      "description": "Starts following an anime: a notification arrives when a new episode comes out.",
+      "fields": {
+        "anime": {
+          "description": "Title or slug.",
+          "name": "Anime"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        }
+      },
+      "name": "Follow an anime"
+    },
+    "get_anime": {
+      "description": "Returns the anime with its seasons and episodes, watched marks included.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "season": {
+          "description": "Only one season or arc, by its key.",
+          "name": "Season"
+        },
+        "slug": {
+          "description": "The anime's slug on jut.su.",
+          "name": "Slug"
+        }
+      },
+      "name": "Get an anime"
+    },
+    "play": {
+      "description": "Starts an episode on a TV. Name the anime (it continues where you stopped, or starts the given season and episode), an episode by its id, or an episode by its path on jut.su. Without a response the call returns at once and the start is shown on the now-playing sensor.",
+      "fields": {
+        "anime": {
+          "description": "Title or slug. Do not combine with an episode id or path.",
+          "name": "Anime"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "episode": {
+          "description": "Only with an anime title; without it the anime continues where you stopped.",
+          "name": "Episode"
+        },
+        "episode_id": {
+          "description": "Internal episode id, as returned by search, get_anime or the sensors' attributes.",
+          "name": "Episode ID"
+        },
+        "episode_path": {
+          "description": "An episode path on jut.su, for example from the sensors' attributes.",
+          "name": "Episode path"
+        },
+        "from_start": {
+          "description": "Play an unfinished episode from the beginning instead of resuming. Works only with an episode id.",
+          "name": "From the start"
+        },
+        "quality": {
+          "description": "Video quality in pixels; the highest available one up to it is used.",
+          "name": "Quality"
+        },
+        "season": {
+          "description": "Only with an anime title.",
+          "name": "Season"
+        },
+        "target": {
+          "description": "The TV to play on: its name as shown in the integration, for example Living room. Empty: the default TV.",
+          "name": "TV"
+        }
+      },
+      "name": "Play"
+    },
+    "recommend": {
+      "description": "Picks anime for a wish (\"a cozy comedy\") with the configured conversation agent; the picks also appear on the recommendations sensor.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "limit": {
+          "description": "From 1 to 20.",
+          "name": "Number of picks"
+        },
+        "text": {
+          "description": "What you are in the mood for; the default request when left empty.",
+          "name": "Wish"
+        }
+      },
+      "name": "Recommend anime"
+    },
+    "rematch_artwork": {
+      "description": "Forgets the stored AniList match of an anime and decides again.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "slug": {
+          "description": "The anime's slug on jut.su.",
+          "name": "Slug"
+        }
+      },
+      "name": "Match the artwork again"
+    },
+    "resolve": {
+      "description": "Shows how a title would be resolved (alias cache, fuzzy match, conversation agent, site search). Nothing is played.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "query": {
+          "description": "The title to resolve.",
+          "name": "Title"
+        },
+        "use_cache": {
+          "description": "Use the stored aliases; turn off to resolve from scratch.",
+          "name": "Use the cache"
+        }
+      },
+      "name": "Resolve a title"
+    },
+    "search": {
+      "description": "Searches the library and jut.su; the results appear on the search results sensor.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "query": {
+          "description": "What to look for.",
+          "name": "Query"
+        }
+      },
+      "name": "Search anime"
+    },
+    "select_anime": {
+      "description": "Loads the details card of an anime onto the selected anime sensor; an empty slug closes it.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "episode_path": {
+          "description": "The episode the card's continue button plays, for example from the sensors' attributes.",
+          "name": "Episode path"
+        },
+        "slug": {
+          "description": "The anime's slug on jut.su; empty closes the card.",
+          "name": "Slug"
+        }
+      },
+      "name": "Open an anime card"
+    },
+    "set_quality": {
+      "description": "Remembers the quality for an anime, or for the one watched last.",
+      "fields": {
+        "anime": {
+          "description": "Title or slug; the anime watched last when left empty.",
+          "name": "Anime"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "quality": {
+          "description": "Video quality in pixels.",
+          "name": "Quality"
+        }
+      },
+      "name": "Set the video quality"
+    },
+    "switch_target": {
+      "description": "Moves the running episode to another TV at the same position.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        },
+        "target": {
+          "description": "The TV to move to, by its name.",
+          "name": "TV"
+        }
+      },
+      "name": "Move playback to another TV"
+    },
+    "sync_library": {
+      "description": "Reads watched marks and episode lists from jut.su: for one anime, or for the whole library.",
+      "fields": {
+        "anime": {
+          "description": "Title or slug; the whole library when left empty.",
+          "name": "Anime"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        }
+      },
+      "name": "Sync the library"
+    },
+    "unfollow": {
+      "description": "Stops following an anime.",
+      "fields": {
+        "anime": {
+          "description": "Title or slug.",
+          "name": "Anime"
+        },
+        "config_entry_id": {
+          "description": "The jut.su account to use. Leave empty when only one is set up.",
+          "name": "Jutsu TV account"
+        }
+      },
+      "name": "Stop following an anime"
+    }
+  },
+  "title": "Jutsu TV"
+}

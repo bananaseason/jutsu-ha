@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work with the jut.su integration
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste your jut.su password, cookies or video links (they are signed with your account) here.
+        The diagnostics file (Settings → Devices & services → Jutsu TV → ⋮ → Download diagnostics) is already redacted.
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV / player and playback method
+      placeholder: "LG OLED C1 (webOS 6), method auto → DLNA"
+    validations:
+      required: true
+  - type: dropdown
+    id: plus
+    attributes:
+      label: Does your account have Jutsu+?
+      options: ["Yes", "No", "Not sure"]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Attach the diagnostics file of the config entry.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Enable debug logging (Settings → Devices & services → Jutsu TV → ⋮ → Enable debug logging, or `logger: logs: custom_components.jutsu_tv: debug`) and paste the relevant lines.
+      render: text

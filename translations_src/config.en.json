@@ -1,0 +1,294 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to jut.su",
+        "description": "Use the login and password of your jut.su account. They are stored in Home Assistant and used only to sign in to jut.su. A Jutsu+ subscription is needed for most episodes. Next, add a TV on the integration page.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The name you use to sign in on jut.su.",
+          "password": "Stored in Home Assistant and sent only to jut.su."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Home Assistant cannot sign in to jut.su as {username} (the password may have changed). Enter the current password.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "The current password of this jut.su account."
+        }
+      },
+      "reconfigure": {
+        "title": "Change account details",
+        "description": "Enter the login and password of the same jut.su account.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The name you use to sign in on jut.su.",
+          "password": "Stored in Home Assistant and sent only to jut.su."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong login or password.",
+      "cannot_connect": "Cannot reach jut.su. Check the internet connection and try again later.",
+      "blocked": "jut.su asked for a browser check and blocked the request. Try again in a few minutes. If it keeps happening, sign in to jut.su in a browser on this network once.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This jut.su account is already set up.",
+      "reauth_successful": "Signed in again.",
+      "reconfigure_successful": "Account details updated.",
+      "wrong_account": "These credentials belong to a different jut.su account. Sign in with the account this entry was created for."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Jutsu TV options",
+        "description": "Saving reloads the integration. If an episode is playing, the reload waits until it ends.",
+        "sections": {
+          "playback": {
+            "name": "Playback",
+            "data": {
+              "default_quality": "Quality",
+              "autoplay_countdown_s": "Countdown before the next episode",
+              "stream_base_url": "Stream address"
+            },
+            "data_description": {
+              "default_quality": "The highest quality to open. When the site has no such quality, the next one down is used. A quality chosen for one anime is remembered for it.",
+              "autoplay_countdown_s": "0 starts the next episode at once and silently. Above 0, channels that get \"next episode\" messages receive one with a Stop button first.",
+              "stream_base_url": "The address the TV uses to reach Home Assistant for the video, for example http://192.0.2.10:8123 (Settings > System > Network). Use Home Assistant's own port, not a reverse proxy's. Empty uses the internal URL. If Home Assistant is only reachable over https, some TVs, LG webOS among them, cannot play: enter a plain http address here."
+            }
+          },
+          "general": {
+            "name": "General and panel",
+            "data": {
+              "locale": "Language",
+              "show_panel": "Show in the sidebar",
+              "panel_url_path": "Panel path",
+              "panel_title": "Sidebar title"
+            },
+            "data_description": {
+              "locale": "Language of replies, notifications and the panel. Titles stay in Russian.",
+              "show_panel": "Adds the Anime panel to the sidebar.",
+              "panel_url_path": "The address of the panel, for example jutsu-tv. Changing the path or the title needs a page reload.",
+              "panel_title": "The name in the sidebar. Empty uses the default for the language (Anime). Changing the path or the title needs a page reload."
+            }
+          },
+          "notifications": {
+            "name": "Notifications",
+            "data": {
+              "quiet_start": "Quiet hours start",
+              "quiet_end": "Quiet hours end",
+              "check_interval_min": "Check followed anime every"
+            },
+            "data_description": {
+              "quiet_start": "New episode messages wait until the quiet hours are over.",
+              "quiet_end": "When the waiting messages are sent as one digest.",
+              "check_interval_min": "How often jut.su is asked about new episodes. Low values risk a block."
+            }
+          },
+          "library": {
+            "name": "Library",
+            "data": {
+              "sync_time": "Library sync time"
+            },
+            "data_description": {
+              "sync_time": "When the watched marks are copied from jut.su every day. Use the Sync button for an immediate run."
+            }
+          },
+          "ai": {
+            "name": "Recommendations and assistant",
+            "data": {
+              "conversation_agent": "Assistant for titles and wishes",
+              "recommendations": "Recommendations",
+              "default_query": "Daily recommendation request"
+            },
+            "data_description": {
+              "conversation_agent": "A conversation agent that picks the right title when several match and reads recommendation wishes. Empty: simple matching only.",
+              "recommendations": "Builds the For you row and the recommend command from AniList ratings.",
+              "default_query": "The request that fills the For you row once a day."
+            }
+          }
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "target": {
+      "entry_type": "TV",
+      "initiate_flow": {
+        "user": "Add TV",
+        "reconfigure": "Reconfigure TV"
+      },
+      "step": {
+        "user": {
+          "title": "Add a TV",
+          "description": "Choose the TV's media player. If it is not in the list, add the TV to Home Assistant first.",
+          "data": {
+            "name": "Name",
+            "in_phrase": "Phrase for replies",
+            "words": "Room names in commands",
+            "media_player": "Media player",
+            "method": "Playback method",
+            "default": "Default TV"
+          },
+          "data_description": {
+            "name": "Shown in the panel and in messages, for example Living room.",
+            "in_phrase": "How replies say \"on this TV\", for example \"in the living room\". Empty uses the name.",
+            "words": "How you name this room in a command, for example living room, lounge. Add them one at a time. Add the Russian forms too if you give Russian commands: гостиной, зале.",
+            "media_player": "The TV's media player entity in Home Assistant.",
+            "method": "Auto picks by the player's integration. DLNA: best for LG, Samsung, Sony and other TVs that show up as a DLNA renderer; seek and a TV-side next-episode queue. Cast: Chromecast and Google TV. LG browser: last resort for LG, no seek. Any player (play_media): Kodi, Roku and anything that opens a link.",
+            "default": "Used when a command names no room. Only one TV can be the default; the first TV you add is the default automatically."
+          },
+          "sections": {
+            "power": {
+              "name": "Power and preparation",
+              "data": {
+                "power_entity": "Power entity",
+                "turn_on": "Turn the TV on before playing",
+                "before_start_script": "Script before start"
+              },
+              "data_description": {
+                "power_entity": "Tells whether the TV is really on. Choose one when the player entity reads off while the TV is on (a Chromecast after a stop). Autoplay never wakes a TV this entity reports as off.",
+                "turn_on": "Uses the player's turn on action when the TV is off. Never used by autoplay.",
+                "before_start_script": "Runs before every start and is awaited: turn the amplifier on, stop the radio, send Wake-on-LAN. A failing script is logged and the start goes on."
+              }
+            },
+            "advanced": {
+              "name": "Advanced: DLNA",
+              "description": "Filled in by itself when the TV is found. Change only if Jutsu TV says it cannot find the TV.",
+              "data": {
+                "dlna_udn": "Renderer ID (UDN)",
+                "dlna_location": "Device description URL"
+              },
+              "data_description": {
+                "dlna_udn": "The UPnP device ID Home Assistant sees for this TV. It is used to find the TV again when its address or port changes.",
+                "dlna_location": "Overrides the discovery with a fixed device description address."
+              }
+            }
+          }
+        },
+        "reconfigure": {
+          "title": "Change TV",
+          "description": "Choose the TV's media player. If it is not in the list, add the TV to Home Assistant first.",
+          "data": {
+            "name": "Name",
+            "in_phrase": "Phrase for replies",
+            "words": "Room names in commands",
+            "media_player": "Media player",
+            "method": "Playback method",
+            "default": "Default TV"
+          },
+          "data_description": {
+            "name": "Shown in the panel and in messages, for example Living room.",
+            "in_phrase": "How replies say \"on this TV\", for example \"in the living room\". Empty uses the name.",
+            "words": "How you name this room in a command, for example living room, lounge. Add them one at a time. Add the Russian forms too if you give Russian commands: гостиной, зале.",
+            "media_player": "The TV's media player entity in Home Assistant.",
+            "method": "Auto picks by the player's integration. DLNA: best for LG, Samsung, Sony and other TVs that show up as a DLNA renderer; seek and a TV-side next-episode queue. Cast: Chromecast and Google TV. LG browser: last resort for LG, no seek. Any player (play_media): Kodi, Roku and anything that opens a link.",
+            "default": "Used when a command names no room. Only one TV can be the default; the first TV you add is the default automatically."
+          },
+          "sections": {
+            "power": {
+              "name": "Power and preparation",
+              "data": {
+                "power_entity": "Power entity",
+                "turn_on": "Turn the TV on before playing",
+                "before_start_script": "Script before start"
+              },
+              "data_description": {
+                "power_entity": "Tells whether the TV is really on. Choose one when the player entity reads off while the TV is on (a Chromecast after a stop). Autoplay never wakes a TV this entity reports as off.",
+                "turn_on": "Uses the player's turn on action when the TV is off. Never used by autoplay.",
+                "before_start_script": "Runs before every start and is awaited: turn the amplifier on, stop the radio, send Wake-on-LAN. A failing script is logged and the start goes on."
+              }
+            },
+            "advanced": {
+              "name": "Advanced: DLNA",
+              "description": "Filled in by itself when the TV is found. Change only if Jutsu TV says it cannot find the TV.",
+              "data": {
+                "dlna_udn": "Renderer ID (UDN)",
+                "dlna_location": "Device description URL"
+              },
+              "data_description": {
+                "dlna_udn": "The UPnP device ID Home Assistant sees for this TV. It is used to find the TV again when its address or port changes.",
+                "dlna_location": "Overrides the discovery with a fixed device description address."
+              }
+            }
+          }
+        },
+        "lg": {
+          "title": "LG webOS",
+          "description": "Two options for LG webOS TVs.",
+          "data": {
+            "lg_leave_browser": "Close the TV browser first",
+            "lg_home_app": "App to open after the browser player stops"
+          },
+          "data_description": {
+            "lg_leave_browser": "The webOS browser in front blocks DLNA playback. Only the browser is closed; other apps stay.",
+            "lg_home_app": "The id of an LG app, for example com.webos.app.home (the home screen). Only used when the TV plays through its browser. Empty: stay where it is."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Enter a name.",
+        "media_player_in_use": "This media player is already added as another TV.",
+        "room_in_use": "The word \"{word}\" already belongs to {tv}.",
+        "script_not_found": "That script does not exist.",
+        "not_webostv": "The LG browser method needs a player from the LG webOS TV integration. Pick Auto or DLNA.",
+        "no_dlna_renderer": "No DLNA renderer found for this player. Turn the TV on, wait a minute and retry, or pick another method."
+      },
+      "abort": {
+        "already_configured": "This media player is already added as a TV.",
+        "reconfigure_successful": "TV updated."
+      }
+    }
+  },
+  "selector": {
+    "target_method": {
+      "options": {
+        "auto": "Auto",
+        "dlna": "DLNA",
+        "cast": "Cast",
+        "webos_browser": "LG browser (webOS)",
+        "play_media": "Any player (play_media)"
+      }
+    }
+  },
+  "issues": {
+    "no_tv": {
+      "title": "Add a TV",
+      "description": "Jutsu TV needs a TV to play on. Open the integration page and choose **Add TV**."
+    },
+    "stream_url_https": {
+      "title": "The stream address is https",
+      "description": "Home Assistant's internal URL is {url}. Some TVs, LG webOS among them, cannot play video from an https address. Set the stream address in the integration's options to a plain http one, for example http://192.0.2.10:8123."
+    },
+    "target_entity_missing": {
+      "title": "{target}: the media player is gone",
+      "description": "The entity {entity_id} of the TV {target} does not exist any more. Reconfigure the TV and choose its media player again."
+    },
+    "telegram_bot_missing": {
+      "title": "{channel}: the Telegram bot is gone",
+      "description": "The Telegram bot of the notification channel {channel} was removed. Delete the channel or add the bot again and reconfigure the channel."
+    }
+  },
+  "exceptions": {
+    "config_invalid": {
+      "message": "The configuration is invalid: {error}"
+    },
+    "auth_failed": {
+      "message": "jut.su rejected the login or password."
+    },
+    "cannot_connect": {
+      "message": "Cannot reach jut.su."
+    }
+  }
+}

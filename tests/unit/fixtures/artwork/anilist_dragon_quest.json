@@ -1,0 +1,80 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 114233,
+          "format": "TV",
+          "episodes": 100,
+          "seasonYear": 2020,
+          "status": "FINISHED",
+          "averageScore": 79,
+          "meanScore": 79,
+          "popularity": 1575,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Dragon Quest: Dai no Daibouken (2020).<br>(Source: test)",
+          "title": {
+            "romaji": "Dragon Quest: Dai no Daibouken (2020)",
+            "english": "Dragon Quest: The Adventure of Dai",
+            "native": "ドラゴンクエスト ダイの大冒険"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114233.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114233.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/114233.jpg"
+        },
+        {
+          "id": 6,
+          "format": "TV",
+          "episodes": 46,
+          "seasonYear": 1991,
+          "status": "FINISHED",
+          "averageScore": 71,
+          "meanScore": 71,
+          "popularity": 1006,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Dragon Quest: Dai no Daibouken.<br>(Source: test)",
+          "title": {
+            "romaji": "Dragon Quest: Dai no Daibouken",
+            "english": null,
+            "native": "ドラゴンクエスト ダイの大冒険"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx6.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/6.jpg"
+        },
+        {
+          "id": 3,
+          "format": "TV",
+          "episodes": 13,
+          "seasonYear": 1989,
+          "status": "FINISHED",
+          "averageScore": null,
+          "meanScore": null,
+          "popularity": 1003,
+          "genres": [],
+          "tags": [],
+          "description": "Synopsis of Dragon Quest: Yuusha Abel Densetsu.<br>(Source: test)",
+          "title": {
+            "romaji": "Dragon Quest: Yuusha Abel Densetsu",
+            "english": null,
+            "native": "ドラゴンクエスト"
+          },
+          "synonyms": [],
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx3.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/3.jpg"
+        }
+      ]
+    }
+  }
+}

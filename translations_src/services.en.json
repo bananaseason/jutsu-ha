@@ -1,0 +1,332 @@
+{
+  "services": {
+    "command": {
+      "name": "Run a text command",
+      "description": "Runs a text command as if it were said or typed in the chat: \"watch Frieren\", \"continue\", \"stop\", \"next episode\". The reply is returned as response data.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "text": {
+          "name": "Text",
+          "description": "The command."
+        },
+        "source": {
+          "name": "Source",
+          "description": "Where the command comes from. A voice command's reply is also posted to a connected Telegram chat."
+        },
+        "chat_id": {
+          "name": "Chat ID",
+          "description": "Only for commands that came from Telegram: the chat that gets the reply."
+        }
+      }
+    },
+    "play": {
+      "name": "Play",
+      "description": "Starts an episode on a TV. Name the anime (it continues where you stopped, or starts the given season and episode), an episode by its id, or an episode by its path on jut.su. Without a response the call returns at once and the start is shown on the now-playing sensor.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "anime": {
+          "name": "Anime",
+          "description": "Title or slug. Do not combine with an episode id or path."
+        },
+        "episode_id": {
+          "name": "Episode ID",
+          "description": "Internal episode id, as returned by search, get_anime or the sensors' attributes."
+        },
+        "episode_path": {
+          "name": "Episode path",
+          "description": "An episode path on jut.su, for example from the sensors' attributes."
+        },
+        "season": {
+          "name": "Season",
+          "description": "Only with an anime title."
+        },
+        "episode": {
+          "name": "Episode",
+          "description": "Only with an anime title; without it the anime continues where you stopped."
+        },
+        "quality": {
+          "name": "Quality",
+          "description": "Video quality in pixels; the highest available one up to it is used."
+        },
+        "target": {
+          "name": "TV",
+          "description": "The TV to play on: its name as shown in the integration, for example Living room. Empty: the default TV."
+        },
+        "from_start": {
+          "name": "From the start",
+          "description": "Play an unfinished episode from the beginning instead of resuming. Works only with an episode id."
+        }
+      }
+    },
+    "continue": {
+      "name": "Continue watching",
+      "description": "Continues the anime watched last from the point where you stopped.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "target": {
+          "name": "TV",
+          "description": "The TV to play on: its name as shown in the integration, for example Living room. Empty: the default TV."
+        }
+      }
+    },
+    "switch_target": {
+      "name": "Move playback to another TV",
+      "description": "Moves the running episode to another TV at the same position.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "target": {
+          "name": "TV",
+          "description": "The TV to move to, by its name."
+        }
+      }
+    },
+    "set_quality": {
+      "name": "Set the video quality",
+      "description": "Remembers the quality for an anime, or for the one watched last.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "quality": {
+          "name": "Quality",
+          "description": "Video quality in pixels."
+        },
+        "anime": {
+          "name": "Anime",
+          "description": "Title or slug; the anime watched last when left empty."
+        }
+      }
+    },
+    "follow": {
+      "name": "Follow an anime",
+      "description": "Starts following an anime: a notification arrives when a new episode comes out.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "anime": {
+          "name": "Anime",
+          "description": "Title or slug."
+        }
+      }
+    },
+    "unfollow": {
+      "name": "Stop following an anime",
+      "description": "Stops following an anime.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "anime": {
+          "name": "Anime",
+          "description": "Title or slug."
+        }
+      }
+    },
+    "recommend": {
+      "name": "Recommend anime",
+      "description": "Picks anime for a wish (\"a cozy comedy\") with the configured conversation agent; the picks also appear on the recommendations sensor.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "text": {
+          "name": "Wish",
+          "description": "What you are in the mood for; the default request when left empty."
+        },
+        "limit": {
+          "name": "Number of picks",
+          "description": "From 1 to 20."
+        }
+      }
+    },
+    "search": {
+      "name": "Search anime",
+      "description": "Searches the library and jut.su; the results appear on the search results sensor.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "query": {
+          "name": "Query",
+          "description": "What to look for."
+        }
+      }
+    },
+    "select_anime": {
+      "name": "Open an anime card",
+      "description": "Loads the details card of an anime onto the selected anime sensor; an empty slug closes it.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "slug": {
+          "name": "Slug",
+          "description": "The anime's slug on jut.su; empty closes the card."
+        },
+        "episode_path": {
+          "name": "Episode path",
+          "description": "The episode the card's continue button plays, for example from the sensors' attributes."
+        }
+      }
+    },
+    "browse_catalog": {
+      "name": "Browse the catalog",
+      "description": "Loads a page of the jut.su catalog onto the catalog results sensor.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "query": {
+          "name": "Query",
+          "description": "Filters as text: genre=action,comedy;type=school;year=2024;sort=rating;page=2;q=words. Every part is optional."
+        }
+      }
+    },
+    "get_anime": {
+      "name": "Get an anime",
+      "description": "Returns the anime with its seasons and episodes, watched marks included.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "slug": {
+          "name": "Slug",
+          "description": "The anime's slug on jut.su."
+        },
+        "season": {
+          "name": "Season",
+          "description": "Only one season or arc, by its key."
+        }
+      }
+    },
+    "sync_library": {
+      "name": "Sync the library",
+      "description": "Reads watched marks and episode lists from jut.su: for one anime, or for the whole library.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "anime": {
+          "name": "Anime",
+          "description": "Title or slug; the whole library when left empty."
+        }
+      }
+    },
+    "rematch_artwork": {
+      "name": "Match the artwork again",
+      "description": "Forgets the stored AniList match of an anime and decides again.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "slug": {
+          "name": "Slug",
+          "description": "The anime's slug on jut.su."
+        }
+      }
+    },
+    "resolve": {
+      "name": "Resolve a title",
+      "description": "Shows how a title would be resolved (alias cache, fuzzy match, conversation agent, site search). Nothing is played.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Jutsu TV account",
+          "description": "The jut.su account to use. Leave empty when only one is set up."
+        },
+        "query": {
+          "name": "Title",
+          "description": "The title to resolve."
+        },
+        "use_cache": {
+          "name": "Use the cache",
+          "description": "Use the stored aliases; turn off to resolve from scratch."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "No Jutsu TV account is set up."
+    },
+    "several_entries": {
+      "message": "Several Jutsu TV accounts are set up: pass config_entry_id."
+    },
+    "entry_not_found": {
+      "message": "No Jutsu TV account with the id {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "The Jutsu TV account {entry} is not loaded."
+    },
+    "unknown_target": {
+      "message": "No TV named {target}. Known TVs: {known}."
+    },
+    "invalid_quality": {
+      "message": "{quality} is not a video quality. Use one of: {known}."
+    },
+    "play_one_of": {
+      "message": "Name exactly one of anime, episode_id or episode_path."
+    },
+    "play_numbers_need_anime": {
+      "message": "Season and episode go with an anime title."
+    },
+    "play_from_start_needs_episode_id": {
+      "message": "from_start goes with an episode_id."
+    },
+    "text_required": {
+      "message": "The text is empty."
+    },
+    "query_required": {
+      "message": "The query is empty."
+    },
+    "anime_required": {
+      "message": "Name an anime."
+    },
+    "slug_required": {
+      "message": "The slug is empty."
+    },
+    "limit_range": {
+      "message": "The number of picks must be between 1 and {maximum}."
+    },
+    "unknown_tv": {
+      "message": "No TV named {tv}. The TVs are: {known}."
+    },
+    "cannot_play": {
+      "message": "Cannot play {media_id}."
+    },
+    "nothing_to_play": {
+      "message": "Nothing to play: the media id is empty."
+    }
+  },
+  "selector": {
+    "command_source": {
+      "options": {
+        "voice": "Voice (Assist)",
+        "dashboard": "Panel",
+        "telegram": "Telegram"
+      }
+    }
+  }
+}

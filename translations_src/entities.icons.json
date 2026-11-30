@@ -1,0 +1,71 @@
+{
+  "entity": {
+    "sensor": {
+      "now_playing": {
+        "default": "mdi:play-circle-outline"
+      },
+      "continue_watching": {
+        "default": "mdi:history"
+      },
+      "new_episodes": {
+        "default": "mdi:new-box"
+      },
+      "following": {
+        "default": "mdi:bell-ring-outline"
+      },
+      "library": {
+        "default": "mdi:bookshelf"
+      },
+      "recent": {
+        "default": "mdi:clock-outline"
+      },
+      "recommendations": {
+        "default": "mdi:thumb-up-outline"
+      },
+      "selected_anime": {
+        "default": "mdi:card-text-outline"
+      },
+      "search_results": {
+        "default": "mdi:magnify"
+      },
+      "catalog_results": {
+        "default": "mdi:view-grid-outline"
+      },
+      "catalog_filters": {
+        "default": "mdi:filter-variant"
+      }
+    },
+    "binary_sensor": {
+      "login": {
+        "default": "mdi:account-off-outline",
+        "state": {
+          "on": "mdi:account-check-outline"
+        }
+      }
+    },
+    "switch": {
+      "autoplay": {
+        "default": "mdi:play-box-multiple-outline"
+      },
+      "skip_openings": {
+        "default": "mdi:skip-forward-outline"
+      },
+      "skip_endings": {
+        "default": "mdi:skip-next-outline"
+      }
+    },
+    "select": {
+      "default_tv": {
+        "default": "mdi:television"
+      }
+    },
+    "button": {
+      "relogin": {
+        "default": "mdi:login"
+      },
+      "sync_library": {
+        "default": "mdi:sync"
+      }
+    }
+  }
+}
