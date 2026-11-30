@@ -206,7 +206,8 @@ export function panelConfig(lang = "ru") {
 }
 
 // `start: "tv_off"`: a play behaves like a TV Home Assistant cannot see: the sensor says `starting`, then `failed`
-// with the reason. `login: "off"`: the jut.su session is signed out. `"refused"`: the service refuses the request at once (site down); `"silent"`: nothing answers.
+// with the reason; `start: "app"`: the TV opens the episode in its Jutsu app (`starting`, then `app`, which the
+// service clears when the app leaves the screen). `login: "off"`: the jut.su session is signed out. `"refused"`: the service refuses the request at once (site down); `"silent"`: nothing answers.
 export function createFakeHass({ onChange, playing = "playing", delay = 1, start = "", login = "on" } = {}) {
   const lib = buildLibrary();
   const states = {};
@@ -313,6 +314,13 @@ export function createFakeHass({ onChange, playing = "playing", delay = 1, start
         // refused before a TV was asked (the site is down, nothing found): the service says so in `start` too
         const attrs = { ...states[E.now_playing].attributes };
         later(300, () => set(E.now_playing, "idle", { ...attrs, start: { phase: "failed", error: "refused", text: "jut.su не отвечает. Попробуй позже.", at: now() } }));
+        return;
+      }
+      if (start === "app") {
+        const st = { slug: t.slug, anime: t.title, episode_id: Number(data.episode_id) || 7, episode_label: "7 серия", target: data.target || targetKey(), poster: t.poster, poster_https: t.poster_https };
+        const attrs = () => ({ ...states[E.now_playing].attributes });
+        later(300, () => set(E.now_playing, "idle", { ...attrs(), start: { ...st, phase: "starting", step: "tv", since: now() } }));
+        later(700, () => set(E.now_playing, "idle", { ...attrs(), start: { ...st, phase: "app", via: "app", at: now() } }));
         return;
       }
       if (start === "tv_off") {

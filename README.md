@@ -72,7 +72,7 @@ Copy `custom_components/jutsu_tv` from the [latest release](https://github.com/k
 
 | TV / player | Add this first in Home Assistant | Method on **Auto** | Seek | Gapless autoplay |
 |---|---|---|---|---|
-| LG webOS | **LG webOS TV**; accept the pairing prompt on the TV; to let Home Assistant turn it on, enable **LG Connect Apps** and **Mobile TV On** in the TV's network settings | DLNA direct, the TV browser as a fallback | yes | yes (TV-side playlist) |
+| LG webOS | **LG webOS TV**; accept the pairing prompt on the TV; to let Home Assistant turn it on, enable **LG Connect Apps** and **Mobile TV On** in the TV's network settings | the Jutsu app when the TV has it; else DLNA direct, the TV browser as a fallback | yes | yes (TV-side playlist; the app: its own) |
 | Samsung Tizen | **Samsung Smart TV**; choose Allow on the TV | DLNA direct, then `play_media` | yes | yes |
 | Sony Bravia | **Sony Bravia TV** (its own player only tunes channels and opens apps) | DLNA direct, then `play_media`; the TV has to answer as a DLNA renderer | yes | yes |
 | Any other DLNA / UPnP renderer | **DLNA Digital Media Renderer** (usually discovered by itself) | DLNA direct | yes | when the renderer supports it |
@@ -90,6 +90,16 @@ jut.su's video links are short-lived, need a browser User-Agent, and many TVs ca
 sleeps on Wi-Fi, prefer a cable, because a sleeping LG on Wi-Fi may not rejoin after a router restart. If the TV's
 browser is on screen, Jutsu TV switches to the TV's own video player first. A home-screen app id can be set per TV for
 the browser fallback.
+
+**The Jutsu app on an LG.** With [Jutsu for webOS](https://github.com/kleinpimmel/jutsu-webos) installed on the TV,
+episodes open in the app instead of streaming through Home Assistant (option **Play in the Jutsu app when the TV has
+it**, on by default; it is checked at every start, so installing the app later just works). The app plays with the
+account signed in on the TV, picks up where the site left off, saves the progress to jut.su itself and has its own
+autoplay and opening / ending skipping. So Jutsu TV runs no tracker for such a start: the player bar shows **In the
+Jutsu app on the TV**, `start` of the now-playing sensor reads `app` (`via: app`), the TV's remote controls playback,
+and the library and queue are re-read from jut.su when the app leaves the screen. The episode always resumes at the
+site's saved position, and the quality is the app's own. Without the app, or when the TV refuses to launch it, the
+start goes through DLNA as before.
 
 **Chromecast specifics.** A cast entity reads `off` a few seconds after playback stops even with the TV still on. Pick a
 **power entity** for the TV (for example the Android TV Remote `remote.*` entity) so autoplay knows the TV is still on.

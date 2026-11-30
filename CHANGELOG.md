@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-11-30
+
+### Added
+- LG webOS TVs with the [Jutsu for webOS](https://github.com/kleinpimmel/jutsu-webos) app play episodes in the app
+  (option **Play in the Jutsu app when the TV has it**, on by default). The app keeps the progress on jut.su itself;
+  the now-playing sensor's `start` reads `app` (`via: app`), the panel's player bar says the episode is in the TV app,
+  and the library and queue are re-read from jut.su when the app leaves the screen. Without the app, DLNA as before.
+
 ## [0.1.0] - 2026-11-30
 
 First public release.

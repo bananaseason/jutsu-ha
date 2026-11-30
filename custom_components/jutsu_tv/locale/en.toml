@@ -17,6 +17,7 @@ on = "on {name}"  # how a reply says "on this TV" for a TV without its own phras
 already = "Already starting, give it a few seconds."
 started = "▶️ {title}, {episode}, from {position}. Playing {target}."
 started_from_start = "▶️ {title}, {episode}. Playing {target}."
+app = "▶️ {title}, {episode}. Opening it in the Jutsu app {target}."
 episode = "▶️ {title}, {episode}."
 episode_resume = "▶️ {title}, {episode}, from {position}."
 replaced = "OK, playing {new} instead of {old}."

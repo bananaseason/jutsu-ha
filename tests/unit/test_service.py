@@ -7,6 +7,7 @@ import asyncio
 
 import pytest
 
+from custom_components.jutsu_tv.const import VERSION
 from custom_components.jutsu_tv.core.models import Episode, Source
 from custom_components.jutsu_tv.core.service import Service
 from custom_components.jutsu_tv.core.site import GatedError, LoginExpired, SiteError
@@ -669,7 +670,7 @@ async def test_status_and_health(service: Service, clock: FakeClock) -> None:
     await service.pause()
     assert "пауза (" in (await service.status_reply()).text
     h = service.health()
-    assert h["ok"] and h["version"] == "0.1.0" and h["uptime_s"] >= 0 and h["state"] == "paused"
+    assert h["ok"] and h["version"] == VERSION and h["uptime_s"] >= 0 and h["state"] == "paused"
 
 
 async def test_login_expired_flow(service: Service, site: FakeSite, notifier, clock: FakeClock) -> None:

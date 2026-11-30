@@ -224,6 +224,30 @@ def test_a_start_is_shown_at_once_and_a_failed_one_says_why(browser, base):
         ctx.close()
 
 
+def test_a_start_in_the_tv_app_is_shown_as_such(browser, base):
+    """An LG with the Jutsu app: the service hands the episode to the app, which plays and keeps the progress itself.
+    The bar says so (no spinner, no error, no ▶ that would restart it) and the press is answered."""
+    ctx, page, errors = open_panel(browser, base, query="?player=idle&start=app")
+    try:
+        page.locator(P + "[data-act='pl-resume']").click()
+        wait_call(page, "jutsu_tv", "play")
+        page.wait_for_function(
+            "() => document.querySelector('jutsu-tv-panel').shadowRoot.querySelector('.player').innerText"
+            ".includes('В приложении Jutsu на телевизоре')"
+        )
+        bar = page.locator(P + ".player")
+        assert "7 серия" in bar.inner_text() and "Ван Пис" in bar.inner_text()
+        assert page.locator(P + ".player .pl-busy").count() == 0
+        assert page.locator(P + ".player .pl-err").count() == 0
+        assert page.locator(P + ".player [data-act='pl-resume']").count() == 0
+        assert page.evaluate("() => document.querySelector('jutsu-tv-panel')._pendingStart") is None
+        page.wait_for_timeout(300)
+        assert page.locator(P + ".toast.show.err").count() == 0
+        assert errors == []
+    finally:
+        ctx.close()
+
+
 def test_a_refused_start_and_a_start_nobody_answers(browser, base):
     """The panel does not wait for the service, so what became of a press comes from the sensor alone: a refusal
     (the site is down) is shown like any failed start; a press nothing answers ends with a word, not in silence."""

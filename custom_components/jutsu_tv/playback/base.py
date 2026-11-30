@@ -78,11 +78,31 @@ class TargetPreparer(Protocol):
         ...
 
 
+@runtime_checkable
+class AppLauncher(Protocol):
+    """A jut.su app on the TV that plays an episode by itself and writes its progress to the site (LG webOS)."""
+
+    name: str
+
+    async def installed(self) -> bool: ...
+
+    async def play(self, path: str, *, slug: str = "", title: str = "") -> None:
+        """Open the episode page ``path`` in the app. Raises :class:`PlayerError`."""
+        ...
+
+    async def in_front(self) -> bool:
+        """Whether the TV is on with the app in the foreground."""
+        ...
+
+
 @dataclass(slots=True)
 class Target:
     name: str  # the target key
     players: list[Player] = field(default_factory=list)
     preparer: TargetPreparer | None = None
+    app: AppLauncher | None = (
+        None  # the TV's own jut.su app: preferred over the players while it is installed
+    )
 
     def player_named(self, name: str) -> Player | None:
         for p in self.players:

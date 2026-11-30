@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "jutsu_tv"
 NAME: Final = "Jutsu TV"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.2.0"
 
 PLATFORMS: Final = ("binary_sensor", "button", "media_player", "select", "sensor", "switch")
 
@@ -55,6 +55,7 @@ CONF_TURN_ON: Final = "turn_on"
 CONF_BEFORE_START_SCRIPT: Final = "before_start_script"
 CONF_LG_LEAVE_BROWSER: Final = "lg_leave_browser"
 CONF_LG_HOME_APP: Final = "lg_home_app"
+CONF_LG_APP: Final = "lg_app"
 CONF_DEFAULT: Final = "default"
 
 METHOD_AUTO: Final = "auto"

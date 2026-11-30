@@ -122,6 +122,7 @@ def test_target_defaults() -> None:
         "play_media"
     ]  # an unknown platform plays through play_media
     assert spec.turn_on is True and spec.lg_leave_browser is True and spec.lg_home_app == ""
+    assert spec.lg_app is True
     assert spec.power_entity == spec.before_start_script == spec.dlna_udn == spec.dlna_location == ""
     assert spec.words == [] and spec.in_phrase == ""
 

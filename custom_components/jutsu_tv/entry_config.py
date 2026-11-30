@@ -33,6 +33,7 @@ from .const import (
     CONF_DLNA_UDN,
     CONF_IN_PHRASE,
     CONF_KEY,
+    CONF_LG_APP,
     CONF_LG_HOME_APP,
     CONF_LG_LEAVE_BROWSER,
     CONF_LOCALE,
@@ -156,6 +157,7 @@ def target_from_subentry(hass: HomeAssistant, subentry: ConfigSubentry) -> dict[
         "before_start_script": str(data.get(CONF_BEFORE_START_SCRIPT) or ""),
         "lg_leave_browser": bool(data.get(CONF_LG_LEAVE_BROWSER, True)),
         "lg_home_app": str(data.get(CONF_LG_HOME_APP) or ""),
+        "lg_app": bool(data.get(CONF_LG_APP, True)),
         "default": bool(data.get(CONF_DEFAULT, False)),
     }
     return item

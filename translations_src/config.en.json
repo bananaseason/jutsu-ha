@@ -226,12 +226,14 @@
         },
         "lg": {
           "title": "LG webOS",
-          "description": "Two options for LG webOS TVs.",
+          "description": "Options for LG webOS TVs.",
           "data": {
+            "lg_app": "Play in the Jutsu app when the TV has it",
             "lg_leave_browser": "Close the TV browser first",
             "lg_home_app": "App to open after the browser player stops"
           },
           "data_description": {
+            "lg_app": "With the Jutsu app installed on the TV, episodes open in it: it plays with the account signed in on the TV, picks up where the site left off and saves the progress itself. Without the app the TV plays through DLNA as usual.",
             "lg_leave_browser": "The webOS browser in front blocks DLNA playback. Only the browser is closed; other apps stay.",
             "lg_home_app": "The id of an LG app, for example com.webos.app.home (the home screen). Only used when the TV plays through its browser. Empty: stay where it is."
           }

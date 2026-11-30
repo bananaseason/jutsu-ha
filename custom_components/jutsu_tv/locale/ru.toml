@@ -18,6 +18,7 @@ on = "на {name}"  # how a reply says "on this TV" for a TV without its own phr
 already = "Уже включаю, подожди несколько секунд."
 started = "▶️ {title}, {episode}, с {position}. Включаю {target}."
 started_from_start = "▶️ {title}, {episode}. Включаю {target}."
+app = "▶️ {title}, {episode}. Открываю в приложении Jutsu {target}."
 episode = "▶️ {title}, {episode}."
 episode_resume = "▶️ {title}, {episode}, с {position}."
 replaced = "Ок, вместо {old} включаю {new}."

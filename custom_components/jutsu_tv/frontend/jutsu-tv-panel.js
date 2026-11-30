@@ -80,6 +80,7 @@ const STRINGS = {
     start_wait: "Запускаю…",
     start_tv: "Включаю телевизор…",
     start_video: "Открываю видео…",
+    in_app: "В приложении Jutsu на телевизоре",
     start_busy: "Уже запускаю «{t}», подождите",
     start_failed: "Не запустилось",
     start_noanswer: "Запуск не начался: Jutsu TV не отвечает",
@@ -184,6 +185,7 @@ const STRINGS = {
     start_wait: "Starting…",
     start_tv: "Waking the TV…",
     start_video: "Opening the video…",
+    in_app: "In the Jutsu app on the TV",
     start_busy: "Already starting «{t}», hold on",
     start_failed: "Did not start",
     start_noanswer: "Nothing started: Jutsu TV did not answer",
@@ -1503,7 +1505,8 @@ class JutsuAnimePanel extends HTMLElement {
    * What is on its way to the TV: `start` of the now-playing sensor (the service: `starting` with `step` tv | video,
    * `failed` with `text` and `at`) merged with a play press made here that the service has not reported yet
    * (`waiting`). `phase` "" = nothing to show. Without it the bar would stay on «Continue ▶» from the press to
-   * the picture and say nothing when the TV never woke.
+   * the picture and say nothing when the TV never woke. `app`: the episode was handed to the Jutsu app on the TV,
+   * which plays it and keeps the progress itself; the service clears it when the app leaves the screen.
    */
   _startModel(st) {
     const now = Date.now();
@@ -1513,11 +1516,13 @@ class JutsuAnimePanel extends HTMLElement {
       // was called off), or a failure arrived after the press. `_renderPlayer` ends a press nobody answered.
       const failedAfter = st.phase === "failed" && this._failSeen && this._failSeen.at === st.at && this._failSeen.t !== null && this._failSeen.t >= p.at;
       if (st.phase === "starting") p.seen = true;
-      else if (p.seen || failedAfter) this._pendingStart = null;
+      else if (p.seen || failedAfter || (st.phase === "app" && st.at && st.at !== p.appAt)) this._pendingStart = null;
     }
     const pend = this._pendingStart;
     if (st.phase === "starting")
       return { phase: "starting", step: st.step || "tv", slug: st.slug || "", title: st.anime || "", episode: st.episode_label || "", episodeId: st.episode_id || null, target: st.target || "", art: st, ttl: 0 };
+    if (st.phase === "app" && !pend)
+      return { phase: "app", step: "", slug: st.slug || "", title: st.anime || "", episode: st.episode_label || "", episodeId: st.episode_id || null, target: st.target || "", art: st, ttl: 0 };
     if (pend) return { phase: "waiting", step: "", slug: pend.slug || "", title: pend.title || "", episode: pend.episode || "", episodeId: pend.episodeId || null, target: pend.target || "", art: pend.art || {}, ttl: Math.max(1, this._pendingMs - (now - pend.at)) };
     if (st.phase === "failed" && st.at) {
       const live = this._failSeen && this._failSeen.at === st.at && this._failSeen.t !== null; // seen arriving: this device's clock decides
@@ -1579,17 +1584,18 @@ class JutsuAnimePanel extends HTMLElement {
       if (!m.active && sm.phase) {
         // a start on its way (spinner instead of ▶) or the start that just failed (the reason, ▶ tries again)
         const sArt = `<button class="pl-art" data-act="player-open" style="--h:${hue(sm.slug)}" aria-label="${esc(sm.title)}">${imgTag(sm.art, "poster", 'loading="eager"')}</button>`;
-        const what = busy ? [sm.phase === "waiting" ? this.t("start_wait") : this.t(sm.step === "video" ? "start_video" : "start_tv"), sm.episode].filter(Boolean).join(" · ") : sm.episode;
+        const inApp = sm.phase === "app";
+        const what = busy ? [sm.phase === "waiting" ? this.t("start_wait") : this.t(sm.step === "video" ? "start_video" : "start_tv"), sm.episode].filter(Boolean).join(" · ") : inApp ? [this.t("in_app"), sm.episode].filter(Boolean).join(" · ") : sm.episode;
         const chip = `<button class="tvchip" data-act="tv-menu" aria-haspopup="menu" aria-label="${esc(this.t("tv"))}">${icon("tv")}${esc(this._targetLabel(sm.target || this._targetKey()))}${icon("down", "caret")}</button>`;
         el.innerHTML = `<div class="pl-grid">
-          ${busy ? "" : `<div class="pl-err" role="alert">${esc(`${this.t("start_failed")}. ${sm.text}`)}</div>`}
+          ${busy || inApp ? "" : `<div class="pl-err" role="alert">${esc(`${this.t("start_failed")}. ${sm.text}`)}</div>`}
           <div class="pl-left">
             ${sArt}
             <div class="pl-text" data-act="player-open">
               <div class="pl-title">${esc(sm.title || m.title)}</div>
               <div class="pl-sub" ${busy ? 'role="status" aria-live="polite"' : ""}>${esc(what)}</div>
             </div></div>
-          <div class="pl-ctrls">${busy ? `<div class="pl-busy" role="progressbar" aria-label="${esc(this.t("start_wait"))}"></div>` : `<button class="icon-btn big" data-act="pl-resume" aria-label="${esc(this.t("continue"))}">${icon("play")}</button>`}${chip}</div>
+          <div class="pl-ctrls">${busy ? `<div class="pl-busy" role="progressbar" aria-label="${esc(this.t("start_wait"))}"></div>` : inApp ? "" : `<button class="icon-btn big" data-act="pl-resume" aria-label="${esc(this.t("continue"))}">${icon("play")}</button>`}${chip}</div>
         </div>`;
       } else if (!m.active) {
         el.innerHTML = `<div class="pl-grid">
@@ -1923,7 +1929,10 @@ class JutsuAnimePanel extends HTMLElement {
         return null;
       }
     }
-    const pend = { at: Date.now(), target, slug: "", title: "", episode: "", episodeId: null, art: {}, ...info, seen: false, wasActive: this._playerModel().active };
+    const np = this._st("now_playing");
+    const raw = (np && np.attributes && np.attributes.start) || {};
+    const appAt = raw.phase === "app" ? raw.at || "" : ""; // an app start already shown: only a newer one answers this press
+    const pend = { at: Date.now(), target, slug: "", title: "", episode: "", episodeId: null, art: {}, ...info, seen: false, appAt, wasActive: this._playerModel().active };
     this._pendingStart = pend;
     this._renderPlayer();
     return pend;

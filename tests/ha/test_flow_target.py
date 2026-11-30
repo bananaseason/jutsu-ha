@@ -156,14 +156,15 @@ async def test_the_dlna_renderer_is_learnt_and_the_lg_step_follows(
         discover.assert_awaited_once_with(hass, lg)
     assert result["type"] is FlowResultType.FORM and result["step_id"] == "lg"
     result = await hass.config_entries.subentries.async_configure(
-        result["flow_id"], {"lg_leave_browser": False, "lg_home_app": "com.webos.app.home"}
+        result["flow_id"], {"lg_app": False, "lg_leave_browser": False, "lg_home_app": "com.webos.app.home"}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     (sub,) = entry.subentries.values()
     assert sub.data["dlna_udn"] == "uuid:lg-1" and sub.data["dlna_location"] == ""
     assert sub.data["lg_leave_browser"] is False and sub.data["lg_home_app"] == "com.webos.app.home"
+    assert sub.data["lg_app"] is False
     item = target_from_subentry(hass, sub)
-    assert item["platform"] == "webostv" and item["dlna_udn"] == "uuid:lg-1"
+    assert item["platform"] == "webostv" and item["dlna_udn"] == "uuid:lg-1" and item["lg_app"] is False
 
 
 async def test_an_lg_tv_that_is_off_is_still_added_with_auto(
@@ -178,6 +179,7 @@ async def test_an_lg_tv_that_is_off_is_still_added_with_auto(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     (sub,) = entry.subentries.values()
     assert sub.data["dlna_udn"] == "" and sub.data["lg_home_app"] == ""
+    assert sub.data["lg_app"] is True  # the Jutsu app is used by default when the TV has it
 
 
 async def test_an_explicit_dlna_method_needs_a_renderer(hass: HomeAssistant, entry: MockConfigEntry) -> None:

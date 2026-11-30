@@ -36,6 +36,7 @@ from .const import (
     CONF_DLNA_UDN,
     CONF_IN_PHRASE,
     CONF_KEY,
+    CONF_LG_APP,
     CONF_LG_HOME_APP,
     CONF_LG_LEAVE_BROWSER,
     CONF_MEDIA_PLAYER,
@@ -112,6 +113,7 @@ def _schema() -> probatio.Schema:
 def _lg_schema() -> probatio.Schema:
     return probatio.Schema(
         {
+            probatio.Required(CONF_LG_APP, default=True): BooleanSelector(),
             probatio.Required(CONF_LG_LEAVE_BROWSER, default=True): BooleanSelector(),
             probatio.Optional(CONF_LG_HOME_APP): _text(),
         }
@@ -189,12 +191,14 @@ class TargetSubentryFlow(ConfigSubentryFlow):
 
     async def async_step_lg(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
         if user_input is not None:
+            self._data[CONF_LG_APP] = bool(user_input.get(CONF_LG_APP, True))
             self._data[CONF_LG_LEAVE_BROWSER] = bool(user_input[CONF_LG_LEAVE_BROWSER])
             self._data[CONF_LG_HOME_APP] = str(user_input.get(CONF_LG_HOME_APP) or "").strip()
             return self._finish()
         schema = self.add_suggested_values_to_schema(
             _lg_schema(),
             {
+                CONF_LG_APP: self._data.get(CONF_LG_APP, True),
                 CONF_LG_LEAVE_BROWSER: self._data.get(CONF_LG_LEAVE_BROWSER, True),
                 CONF_LG_HOME_APP: self._data.get(CONF_LG_HOME_APP, ""),
             },
@@ -262,6 +266,7 @@ class TargetSubentryFlow(ConfigSubentryFlow):
         entry = self._get_entry()
         data = dict(self._data)
         if not self._wants_lg_step(data):  # a method change dropped the LG options
+            data.pop(CONF_LG_APP, None)
             data.pop(CONF_LG_LEAVE_BROWSER, None)
             data.pop(CONF_LG_HOME_APP, None)
         reconfiguring = self.source == SOURCE_RECONFIGURE

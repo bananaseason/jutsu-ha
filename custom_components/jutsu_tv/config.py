@@ -73,6 +73,7 @@ class TargetConfig:
     before_start_script: str = ""  # script entity called (and waited for) before every start
     lg_leave_browser: bool = True  # webOS: take the TV's browser off the screen before a DLNA start
     lg_home_app: str = ""  # webOS: app opened when the browser player stops; empty = none
+    lg_app: bool = True  # webOS: hand episodes to the Jutsu app on the TV while it is installed
     default: bool = False  # the TV used when a command names none
 
 

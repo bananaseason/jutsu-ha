@@ -1,8 +1,9 @@
 """Targets: the TVs an episode can be sent to, built from the configured target specs.
 
 ``build_targets`` turns every :class:`~custom_components.jutsu_tv.config.TargetConfig` into a :class:`Target`: its
-players in order of preference (DLNA, Chromecast, the webOS browser, plain ``play_media``) and a preparer that
-switches the TV on, runs the target's optional "before start" script and waits for the TV entity.
+players in order of preference (DLNA, Chromecast, the webOS browser, plain ``play_media``), a preparer that
+switches the TV on, runs the target's optional "before start" script and waits for the TV entity, and on an LG the
+Jutsu app (:func:`app_for`), which the service prefers while the TV has it installed.
 """
 
 from __future__ import annotations
@@ -20,12 +21,14 @@ from ..playback.cast import CastPlayer
 from ..playback.dlna import DlnaPlayer
 from ..playback.play_media import PlayMediaPlayer
 from ..playback.webos import WebosLaunchPlayer, leave_browser
+from ..playback.webos_app import WebosApp
 
 log = logging.getLogger(__name__)
 
 TV_STATE_TIMEOUT_S = 5.0
 SCRIPT_GRACE_S = 10.0
 TURN_ON_DOMAINS = ("media_player", "remote", "switch")
+WEBOS_PLATFORM = "webostv"
 
 
 class Bridge(Protocol):
@@ -248,5 +251,18 @@ def build_targets(
         players = players_for(
             spec, bridge, device_factory=device_factory, locate=locate, discover=discover, learned=learned
         )
-        targets[spec.key] = Target(name=spec.key, players=players, preparer=preparer)
+        targets[spec.key] = Target(
+            name=spec.key, players=players, preparer=preparer, app=app_for(spec, bridge)
+        )
     return targets
+
+
+def app_for(spec: TargetConfig, bridge: Bridge) -> WebosApp | None:
+    """The Jutsu app of an LG target that streams through DLNA or the TV's browser, unless the option is off.
+
+    A webOS TV set to another method (cast, a plain ``play_media``) keeps it: that choice is the user's."""
+    if not spec.lg_app or spec.platform != WEBOS_PLATFORM:
+        return None
+    if not {METHOD_DLNA, METHOD_WEBOS_BROWSER} & set(spec.methods):
+        return None
+    return WebosApp(bridge, spec.media_player)

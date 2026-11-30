@@ -47,7 +47,7 @@ from ..i18n import human_duration, t
 from ..jutsu.client import ParseError
 from ..jutsu.site import RE_EPISODE_PATH
 from ..log import event, get_logger
-from ..playback.base import Target
+from ..playback.base import AppLauncher, PlayerError, Target, TargetError
 from ..playback.proxy import StreamProxy, artwork_url, poster_url, stream_url
 from ..tracker.loop import NextStream, SeekUnsupported, Tracker
 from ..tracker.session import Rules, Session, State, resume_start
@@ -68,6 +68,9 @@ HOME_REFRESH_S = 1800  # the account's jut.su front page is re-read every 30 min
 HOME_REFRESH_SLACK_S = 60  # a watcher pass that comes a minute early still refreshes
 HOME_FRESH_S = 60  # a list command re-reads the page when the copy is older than this
 HOME_AFTER_PLAY_DELAY_S = 2.0  # playback stopped/advanced: the site needs a moment to move the queue
+APP_POLL_S = 15.0  # how often the TV is asked whether its Jutsu app is still in front
+APP_FRONT_WAIT_S = 90.0  # a launched app that never reached the front is given up after this
+APP_WATCH_MAX_S = 6 * 3600.0  # an app left open all night: re-read the site anyway
 HOME_REFRESH_TRANSITIONS = frozenset({"advanced", "idle", "cancelled", "no_next", "ended_ask", "countdown"})
 NEW_EPISODES_LIMIT = 10
 RATINGS_WARM_MAX = (
@@ -182,6 +185,7 @@ class Service(CatalogueMixin):
         target_specs: Sequence[TargetConfig] | None = None,
         clock: Callable[[], float] = time.monotonic,
         wall_clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+        sleep: Callable[[float], Awaitable[Any]] = asyncio.sleep,
         log: logging.Logger | None = None,
     ) -> None:
         self.cfg = cfg
@@ -251,6 +255,9 @@ class Service(CatalogueMixin):
         # tracker began or failed (`start_request` compares it)
         self._start_info: dict[str, Any] = {"phase": ""}
         self._start_seq = 0
+        self._sleep = sleep
+        self._app_watch: asyncio.Task | None = None  # watches the TV while its Jutsu app plays an episode
+        self._app_slugs: set[str] = set()  # anime played in the TV app, re-read from the site when it closes
         self._session_row: PlaybackSession | None = None
         self._login_task: asyncio.Task | None = None
         self._errors: list[float] = []
@@ -2609,6 +2616,10 @@ class Service(CatalogueMixin):
                 cur.state.value,
             )
             return Reply(True, t("play.already"), ok=True)
+        if target.app is not None and reply_key != "quality.changed":
+            in_app = await self._start_in_app(anime, ep, target_name, target.app, target)
+            if in_app is not None:
+                return in_app
         wanted = await self._quality_for(anime.slug, quality)
         if ep.id is None:
             await self.repo.upsert_episodes(anime.slug, [ep])
@@ -2661,6 +2672,130 @@ class Service(CatalogueMixin):
         return Reply(
             True, text, data={"episode": self._episode_view(anime, ep), "session": session.snapshot()}
         )
+
+    async def _start_in_app(
+        self, anime: Anime, ep: Episode, target_name: str, app: AppLauncher, target: Target
+    ) -> Reply | None:
+        """Hand the episode to the Jutsu app on the TV (LG webOS) in place of a stream from Home Assistant.
+
+        The app plays it with the account signed in on the TV, resumes from the site's saved position and writes the
+        progress to jut.su itself, so no tracker session runs: a running one is stopped first (it saves its
+        position), and the anime is re-read from the site once the app leaves the screen. ``start`` of the
+        now-playing sensor says ``app`` meanwhile. None = the TV has no app or refused to launch it: the caller
+        streams as usual (the TV is on by then)."""
+        if ep.id is None:
+            await self.repo.upsert_episodes(anime.slug, [ep])
+        self._start_seq += 1
+        info: dict[str, Any] = {
+            "phase": "starting",
+            "step": "tv",
+            "slug": anime.slug,
+            "anime": anime.title,
+            "episode_id": ep.id,
+            "episode_label": self.ep_label(ep),
+            "target": target_name,
+            "poster": self._image_urls(anime)["poster"],
+            "since": self._wall().isoformat(timespec="seconds"),
+        }
+        self._start_info = info
+        await self.push_state()
+        if self.tracker.is_active():
+            await self.tracker.stop()
+        try:
+            if target.preparer is not None:
+                await target.preparer.prepare()
+        except TargetError as e:
+            event(self.log, "play.app_tv_off", level=logging.WARNING, target=target_name, error=str(e))
+            failed = {k: v for k, v in info.items() if k != "step"}
+            failed.update(
+                phase="failed",
+                error="tv",
+                text=t("error.tv_off"),
+                at=self._wall().isoformat(timespec="seconds"),
+            )
+            self._start_info = failed
+            await self.push_state()
+            await self._tell("playback_failed", t("notify.playback_failed", text=t("error.tv_off")))
+            return Reply(True, t("error.tv_off"), ok=False, data={"episode": self._episode_view(anime, ep)})
+        try:
+            if not await app.installed():
+                event(self.log, "play.app_absent", target=target_name)
+                self._start_info = {"phase": ""}
+                return None
+            await app.play(ep.path, slug=anime.slug, title=anime.title)
+        except PlayerError as e:
+            event(self.log, "play.app_failed", level=logging.WARNING, target=target_name, error=str(e))
+            self._start_info = {"phase": ""}
+            return None
+        event(self.log, "play.app", slug=anime.slug, episode=ep.code, target=target_name)
+        self._last_anime, self._last_target = anime.slug, target_name
+        await self.repo.set_setting(SETTING_LAST_ANIME, anime.slug)
+        await self.repo.set_setting(SETTING_LAST_TARGET, target_name)
+        info = {k: v for k, v in info.items() if k != "step"}
+        info.update(phase="app", via="app", at=self._wall().isoformat(timespec="seconds"))
+        self._start_info = info
+        await self.push_state()
+        await self._tell(
+            "playback_started",
+            t(
+                "notify.playback_started",
+                title=anime.title,
+                episode=self.ep_label(ep),
+                target=self.target_phrase(target_name),
+            ),
+        )
+        self._app_slugs.add(anime.slug)
+        self._watch_app(target_name, app)
+        return Reply(
+            True,
+            t(
+                "play.app",
+                title=anime.title,
+                episode=self.ep_label(ep),
+                target=self.target_phrase(target_name),
+            ),
+            data={"episode": self._episode_view(anime, ep), "via": "app"},
+        )
+
+    def _watch_app(self, target_name: str, app: AppLauncher) -> None:
+        """Follow the TV until the app leaves the screen (another app, the TV off), then re-read the site."""
+        if self._app_watch is not None and not self._app_watch.done():
+            self._app_watch.cancel()  # the newer start watches the same app; its slugs stay in ``_app_slugs``
+        self._app_watch = asyncio.create_task(
+            self._app_watch_run(target_name, app), name=f"app-watch:{target_name}"
+        )
+        self._background.add(self._app_watch)
+        self._app_watch.add_done_callback(self._background.discard)
+
+    async def _app_watch_run(self, target_name: str, app: AppLauncher) -> None:
+        seq = self._start_seq
+        began = self._clock()
+        seen = False
+        while self._clock() - began < APP_WATCH_MAX_S:
+            await self._sleep(APP_POLL_S)
+            try:
+                front = await app.in_front()
+            except Exception as e:  # noqa: BLE001 - Home Assistant busy: ask again on the next round
+                event(self.log, "app.state_failed", level=logging.INFO, error=repr(e)[:200])
+                continue
+            if front:
+                seen = True
+            elif seen or self._clock() - began >= APP_FRONT_WAIT_S:
+                break
+        event(self.log, "app.closed", target=target_name, seen=seen, after_s=int(self._clock() - began))
+        if self._start_seq == seq and self._start_info.get("phase") == "app":
+            self._start_info = {"phase": ""}
+            await self.push_state()
+        slugs, self._app_slugs = sorted(self._app_slugs), set()
+        for slug in slugs:  # the app wrote the progress to jut.su: mirror it, then the front page's queue
+            try:
+                await self.sync_anime(slug)
+            except Exception as e:  # noqa: BLE001 - the daily sync catches up
+                event(self.log, "app.sync_failed", level=logging.WARNING, slug=slug, error=repr(e)[:200])
+        try:
+            await self.refresh_home()
+        except Exception as e:  # noqa: BLE001 - cosmetic
+            event(self.log, "home.refresh_failed", level=logging.WARNING, error=repr(e)[:200])
 
     def _stream_for(self, ep: Episode, source: Source, wanted: int) -> tuple[str, dict[str, Episode]]:
         """The URL the TV plays for ``source`` and the stream tokens it holds (pinned until the session ends).
