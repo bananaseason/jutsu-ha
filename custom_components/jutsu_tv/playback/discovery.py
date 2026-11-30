@@ -56,6 +56,11 @@ def _entry_identity(hass: HomeAssistant, entity_id: str) -> tuple[str, str]:
     return host, udn
 
 
+def tv_host(hass: HomeAssistant, entity_id: str) -> str:
+    """The address the TV's own integration (``webostv`` …) has for a ``media_player``; empty when it has none."""
+    return _entry_identity(hass, entity_id)[0]
+
+
 def _info(item: Any) -> RendererInfo | None:
     location = item.ssdp_location
     udn = item.ssdp_udn

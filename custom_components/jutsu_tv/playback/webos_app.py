@@ -8,15 +8,23 @@ watches the TV's foreground app to know when the viewing is over.
 
 Everything goes through the LG webOS TV integration's ``webostv.command``; the TV has to be on. The app is used from
 version 0.1.1 on: 0.1.0 did not come to the front when it was relaunched while running in the background.
+
+From 0.3.0 on the app also says what it plays: ``GET http://<TV>:47801/status`` (read-only, no auth) answers
+``{"app": "jutsu-webos", "state": "playing" | "paused" | "buffering" | "idle", "path", "slug", "animeTitle", "title",
+"season", "episode", "positionS", "durationS", "quality", "updatedAt"}``, the position extrapolated to the moment of
+the answer; ``idle`` when it plays nothing (or reported nothing for 45 s). An older app does not answer there.
 """
 
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from typing import Any
 
+import httpx
+
 from ..ha.bridge import HaError, HassBridge
-from ..playback.base import NOT_READY_STATES, PlayerError
+from ..playback.base import NOT_READY_STATES, AppStatus, PlayerError
 
 log = logging.getLogger(__name__)
 
@@ -24,6 +32,10 @@ APP_ID = "com.github.kleinpimmel.jutsu"
 MIN_VERSION = (0, 1, 1)
 LAUNCH_COMMAND = "system.launcher/launch"
 APP_INFO_COMMAND = "com.webos.applicationManager/getAppInfo"
+STATUS_PORT = 47801
+STATUS_TIMEOUT_S = 5.0
+APP_NAME = "jutsu-webos"  # the ``app`` field of its ``/status``
+STATUS_STATES = ("playing", "paused", "buffering")
 
 
 def _app_version(reply: Any, app_id: str) -> str | None:
@@ -41,6 +53,41 @@ def _app_version(reply: Any, app_id: str) -> str | None:
     return None
 
 
+def _int(value: Any) -> int | None:
+    try:
+        return int(value) if value is not None and value != "" else None
+    except TypeError, ValueError:
+        return None
+
+
+def _float(value: Any) -> float:
+    try:
+        return max(0.0, float(value or 0))
+    except TypeError, ValueError:
+        return 0.0
+
+
+def parse_status(data: Any) -> AppStatus | None:
+    """An :class:`AppStatus` out of the app's ``/status`` body; None for ``idle`` or anything that is not the app."""
+    if not isinstance(data, dict) or data.get("app") != APP_NAME:
+        return None
+    state = str(data.get("state") or "")
+    if state not in STATUS_STATES:
+        return None
+    return AppStatus(
+        state=state,
+        path=str(data.get("path") or "").lstrip("/"),
+        slug=str(data.get("slug") or ""),
+        anime_title=str(data.get("animeTitle") or ""),
+        title=str(data.get("title") or ""),
+        season=_int(data.get("season")),
+        episode=_int(data.get("episode")),
+        position_s=_float(data.get("positionS")),
+        duration_s=_float(data.get("durationS")),
+        quality=_int(data.get("quality")),
+    )
+
+
 def version_tuple(version: str) -> tuple[int, ...]:
     """``"0.1.1"`` → ``(0, 1, 1)``; a part that is not a number counts as 0."""
     return tuple(int(part) if part.isdigit() else 0 for part in version.strip().split("."))
@@ -51,10 +98,22 @@ class WebosApp:
 
     name = "webos_app"
 
-    def __init__(self, ha: HassBridge, entity_id: str, *, app_id: str = APP_ID) -> None:
+    def __init__(
+        self,
+        ha: HassBridge,
+        entity_id: str,
+        *,
+        app_id: str = APP_ID,
+        host: Callable[[], str] | None = None,
+        http: httpx.AsyncClient | None = None,
+    ) -> None:
         self._ha = ha
         self.entity_id = entity_id
         self.app_id = app_id
+        self._host = (
+            host  # the TV's address as its webOS config entry knows it (read on every call: it may move)
+        )
+        self._http = http
 
     async def installed(self) -> bool:
         """Whether the TV has the app in a usable version (``getAppInfo``: the TV answers with an error for an app it
@@ -107,3 +166,19 @@ class WebosApp:
         if st is None or st.get("state") in NOT_READY_STATES:
             return False
         return (st.get("attributes") or {}).get("app_id") == self.app_id
+
+    async def status(self) -> AppStatus | None:
+        """What the app plays (its ``/status`` on the TV); None when it plays nothing or does not answer (the TV off,
+        an app older than 0.3.0)."""
+        host = self._host() if self._host is not None else ""
+        if not host or self._http is None:
+            return None
+        url = f"http://{host}:{STATUS_PORT}/status"
+        try:
+            response = await self._http.get(url, timeout=STATUS_TIMEOUT_S)
+            response.raise_for_status()
+            data = response.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            log.debug("event=webos_app.status_failed entity=%s error=%r", self.entity_id, exc)
+            return None
+        return parse_status(data)

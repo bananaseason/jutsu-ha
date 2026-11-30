@@ -243,6 +243,12 @@ def test_a_start_in_the_tv_app_is_shown_as_such(browser, base):
         assert page.evaluate("() => document.querySelector('jutsu-tv-panel')._pendingStart") is None
         page.wait_for_timeout(300)
         assert page.locator(P + ".toast.show.err").count() == 0
+        # the app says what it plays: the bar follows it (progress) but offers no buttons that could not drive it
+        page.wait_for_selector(P + ".player input.seek", timeout=3000)
+        assert "В приложении Jutsu на телевизоре" in bar.inner_text() and "7 серия" in bar.inner_text()
+        for act in ("pl-toggle", "pl-stop", "pl-next", "pl-prev"):
+            assert page.locator(P + f".player [data-act='{act}']").count() == 0
+        assert page.locator(P + ".player input.seek").is_disabled()
         assert errors == []
     finally:
         ctx.close()

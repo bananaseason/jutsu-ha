@@ -1483,14 +1483,15 @@ class JutsuAnimePanel extends HTMLElement {
     const state = np ? np.state : mp ? mp.state : "off";
     const active = state === "playing" || state === "paused";
     if (active && this._pendingStart && !this._pendingStart.wasActive) this._pendingStart = null; // it plays: the press is answered
-    const title = a.anime || a.title || mpa.media_title || "";
+    const title = a.anime || a.title || mpa.media_series_title || mpa.media_title || "";
     const flags = Number(mpa.supported_features || 0);
     return {
       state,
       active,
       title,
       slug: a.slug || mpa.slug || "",
-      episode: a.episode_label || mpa.media_series_title || "",
+      episode: a.episode_label || mpa.media_artist || "",
+      inApp: active && a.via === "app", // the TV's Jutsu app plays it: shown, not driven from here
       art: { poster_https: a.poster_https, poster: a.poster || mpa.entity_picture || "" },
       target: a.target || this._targetKey(),
       duration: Number(a.duration_s || mpa.media_duration || 0),
@@ -1572,7 +1573,7 @@ class JutsuAnimePanel extends HTMLElement {
     const busy = sm.phase === "starting" || sm.phase === "waiting";
     clearTimeout(this._timers.start);
     if (sm.ttl > 0) this._timers.start = setTimeout(() => this._renderPlayer(), sm.ttl + 100); // `waiting` / `failed` end by the clock
-    const sig = JSON.stringify([m.state, m.title, m.episode, m.art, m.target, m.canSeek, m.duration, m.resumable, sm.phase, sm.step, sm.slug, sm.title, sm.episode, sm.text, sm.target]);
+    const sig = JSON.stringify([m.state, m.title, m.episode, m.art, m.target, m.canSeek, m.duration, m.resumable, m.inApp, sm.phase, sm.step, sm.slug, sm.title, sm.episode, sm.text, sm.target]);
     if (this._sig.player !== sig) {
       this._sig.player = sig;
       el.classList.toggle("idle", !m.active);
@@ -1609,16 +1610,17 @@ class JutsuAnimePanel extends HTMLElement {
         </div>`;
       } else {
         const playing = m.state === "playing";
+        const sub = m.inApp ? [this.t("in_app"), m.episode].filter(Boolean).join(" · ") : m.episode;
         el.innerHTML = `<div class="pl-grid">
             <div class="pl-left">${art}
-              <div class="pl-text" data-act="player-open"><div class="pl-title">${esc(m.title)}</div><div class="pl-sub">${esc(m.episode)}</div></div></div>
+              <div class="pl-text" data-act="player-open"><div class="pl-title">${esc(m.title)}</div><div class="pl-sub">${esc(sub)}</div></div></div>
             <div class="pl-center">
-              <div class="pl-ctrls">
+              ${m.inApp ? "" : `<div class="pl-ctrls">
                 <button class="icon-btn" data-act="pl-stop" aria-label="${esc(this.t("stop"))}">${icon("stop")}</button>
                 <button class="icon-btn" data-act="pl-prev" aria-label="${esc(this.t("prev"))}">${icon("prev")}</button>
                 <button class="icon-btn big" data-act="pl-toggle" aria-label="${esc(playing ? this.t("pause") : this.t("play"))}">${icon(playing ? "pause" : "play")}</button>
                 <button class="icon-btn" data-act="pl-next" aria-label="${esc(this.t("next"))}">${icon("next")}</button>
-              </div>
+              </div>`}
               <div class="seekrow"><span class="p"></span><div class="seekbox"><input class="seek" type="range" min="0" max="${Math.max(1, Math.round(m.duration))}" step="1" value="0" ${m.canSeek ? "" : "disabled"} aria-label="seek"></div><span class="d"></span></div>
             </div>
             <div class="pl-right">${tvchip()}</div>

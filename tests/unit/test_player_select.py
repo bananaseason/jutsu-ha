@@ -26,14 +26,13 @@ async def test_player_entity_off_playing_paused_idle(
     await service.push_state()
     player = last_entity(notifier, PLAYER)
     attrs = player["attributes"]
-    assert player["state"] == "playing" and attrs["media_title"] == "Ван Пис"
+    ep = service.tracker.session.episode
+    # Home Assistant's TV-show fields: the episode (its title, else its label), the show, season and number
+    assert player["state"] == "playing" and attrs["media_series_title"] == "Ван Пис"
+    assert attrs["media_title"] == (ep.title or service.ep_label(ep))
+    assert attrs["media_episode"] == str(ep.number) and attrs["media_artist"] == service.ep_label(ep)
     # SEEK (2) while the running player can jump: the media player's progress bar becomes draggable
     assert attrs["media_content_type"] == "tvshow" and attrs["supported_features"] == 2
-    assert (
-        attrs["media_series_title"]
-        == attrs["media_artist"]
-        == service.ep_label(service.tracker.session.episode)
-    )
     np = last_entity(notifier, "now_playing")["attributes"]
     assert np["position_updated_at"] == attrs.get("media_position_updated_at", np["position_updated_at"])
     # the poll time is on the monotonic clock: the ISO time is that poll, not "now"
@@ -50,7 +49,7 @@ async def test_player_entity_off_playing_paused_idle(
     await service.stop()
     await service.push_state()
     idle = last_entity(notifier, PLAYER)
-    assert idle["state"] == "idle" and idle["attributes"]["media_title"] == "Ван Пис"
+    assert idle["state"] == "idle" and idle["attributes"]["media_series_title"] == "Ван Пис"
     np = last_entity(notifier, "now_playing")
     assert np["state"] == "idle" and np["attributes"]["anime"] == "Ван Пис"
     assert "position_updated_at" in np["attributes"]

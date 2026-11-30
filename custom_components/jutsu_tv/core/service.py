@@ -47,7 +47,7 @@ from ..i18n import human_duration, t
 from ..jutsu.client import ParseError
 from ..jutsu.site import RE_EPISODE_PATH
 from ..log import event, get_logger
-from ..playback.base import AppLauncher, PlayerError, Target, TargetError
+from ..playback.base import AppLauncher, AppStatus, PlayerError, Target, TargetError
 from ..playback.proxy import StreamProxy, artwork_url, poster_url, stream_url
 from ..tracker.loop import NextStream, SeekUnsupported, Tracker
 from ..tracker.session import Rules, Session, State, resume_start
@@ -68,7 +68,8 @@ HOME_REFRESH_S = 1800  # the account's jut.su front page is re-read every 30 min
 HOME_REFRESH_SLACK_S = 60  # a watcher pass that comes a minute early still refreshes
 HOME_FRESH_S = 60  # a list command re-reads the page when the copy is older than this
 HOME_AFTER_PLAY_DELAY_S = 2.0  # playback stopped/advanced: the site needs a moment to move the queue
-APP_POLL_S = 15.0  # how often the TV is asked whether its Jutsu app is still in front
+APP_POLL_S = 10.0  # how often the TV is asked whether its Jutsu app is still in front, and what it plays
+APP_STATUS_DRIFT_S = 5.0  # a position this far from the one the last report runs to is a jump: shown at once
 APP_FRONT_WAIT_S = 90.0  # a launched app that never reached the front is given up after this
 APP_WATCH_MAX_S = 6 * 3600.0  # an app left open all night: re-read the site anyway
 HOME_REFRESH_TRANSITIONS = frozenset({"advanced", "idle", "cancelled", "no_next", "ended_ask", "countdown"})
@@ -258,6 +259,9 @@ class Service(CatalogueMixin):
         self._sleep = sleep
         self._app_watch: asyncio.Task | None = None  # watches the TV while its Jutsu app plays an episode
         self._app_slugs: set[str] = set()  # anime played in the TV app, re-read from the site when it closes
+        self._app_target = ""  # the TV whose app plays
+        self._app_status: AppStatus | None = None  # what the app said it plays, at ``_app_status_at``
+        self._app_status_at: datetime | None = None
         self._session_row: PlaybackSession | None = None
         self._login_task: asyncio.Task | None = None
         self._errors: list[float] = []
@@ -2745,6 +2749,7 @@ class Service(CatalogueMixin):
             ),
         )
         self._app_slugs.add(anime.slug)
+        self._app_target, self._app_status, self._app_status_at = target_name, None, None
         self._watch_app(target_name, app)
         return Reply(
             True,
@@ -2780,11 +2785,16 @@ class Service(CatalogueMixin):
                 continue
             if front:
                 seen = True
+                await self._read_app(app)
             elif seen or self._clock() - began >= APP_FRONT_WAIT_S:
                 break
         event(self.log, "app.closed", target=target_name, seen=seen, after_s=int(self._clock() - began))
+        ended = self._app_status is not None
+        self._app_status = self._app_status_at = None
         if self._start_seq == seq and self._start_info.get("phase") == "app":
             self._start_info = {"phase": ""}
+            ended = True
+        if ended:
             await self.push_state()
         slugs, self._app_slugs = sorted(self._app_slugs), set()
         for slug in slugs:  # the app wrote the progress to jut.su: mirror it, then the front page's queue
@@ -2796,6 +2806,68 @@ class Service(CatalogueMixin):
             await self.refresh_home()
         except Exception as e:  # noqa: BLE001 - cosmetic
             event(self.log, "home.refresh_failed", level=logging.WARNING, error=repr(e)[:200])
+
+    async def _read_app(self, app: AppLauncher) -> None:
+        """Ask the app what it plays and show it when that changed: another episode (its autoplay, «next episode»),
+        a pause, a jump. A steady position is not pushed: the player entity runs it on from the last report."""
+        try:
+            status = await app.status()
+        except Exception as e:  # noqa: BLE001 - the app's status is an extra: the watch goes on
+            event(self.log, "app.status_failed", level=logging.INFO, error=repr(e)[:200])
+            return
+        if status is not None and status.slug:
+            self._app_slugs.add(status.slug)  # an episode the app moved on to by itself is mirrored as well
+        if not self._app_status_changed(status):
+            return
+        old = self._app_status
+        if status is not None and (old is None or old.path != status.path):
+            event(self.log, "app.episode", slug=status.slug, path=status.path, state=status.state)
+        self._app_status, self._app_status_at = status, self._wall()
+        await self.push_state()
+
+    def _app_status_changed(self, status: AppStatus | None) -> bool:
+        old, at = self._app_status, self._app_status_at
+        if old is None or status is None or at is None:
+            return (old is None) != (status is None)
+        if (old.state, old.path, old.quality) != (status.state, status.path, status.quality):
+            return True
+        ran = (self._wall() - at).total_seconds() if old.state == "playing" else 0.0
+        return (
+            abs(status.position_s - (old.position_s + ran)) > APP_STATUS_DRIFT_S
+            or abs(status.duration_s - old.duration_s) > 1
+        )
+
+    async def _app_view(self, status: AppStatus) -> dict[str, Any]:
+        """The now-playing attributes of an episode the TV app plays (as :meth:`_session_view` for a stream)."""
+        anime = await self.repo.get_anime(status.slug, with_episodes=False) if status.slug else None
+        ep = await self.repo.get_episode_by_path(status.path) if status.path else None
+        if ep is not None:
+            label = self.ep_label(ep)
+        elif status.episode is not None:
+            label = self._label_numbers(status.season, status.episode)
+        else:
+            label = ""
+        at = self._app_status_at or self._wall()
+        return {
+            "state": "paused" if status.state == "paused" else "playing",
+            "slug": status.slug or (ep.anime_slug if ep else ""),
+            "anime": (anime.title if anime else "") or status.anime_title or status.slug,
+            "title": (anime.title if anime else "") or status.anime_title or status.slug,
+            "episode_id": ep.id if ep else None,
+            "season": ep.season if ep else status.season,
+            "episode": ep.number if ep else status.episode,
+            "episode_label": label,
+            "episode_title": status.title or (ep.title if ep else "") or "",
+            "target": self._app_target,
+            "player": "app",
+            "via": "app",
+            "quality": status.quality,
+            "position_s": int(status.position_s),
+            "duration_s": int(status.duration_s),
+            "progress_pct": round(status.position_s * 100 / status.duration_s) if status.duration_s else 0,
+            "position_updated_at": at.isoformat(timespec="seconds"),
+            **self._image_urls(anime),
+        }
 
     def _stream_for(self, ep: Episode, source: Source, wanted: int) -> tuple[str, dict[str, Episode]]:
         """The URL the TV plays for ``source`` and the stream tokens it holds (pinned until the session ends).
@@ -3223,6 +3295,9 @@ class Service(CatalogueMixin):
             now_state = "paused" if s.state is State.PAUSED else "playing"
             attrs = await self._session_view(s)
             attrs["position_updated_at"] = self._position_updated_at(s.updated_at)
+        elif self._app_status is not None:
+            attrs = await self._app_view(self._app_status)
+            now_state = attrs["state"]
         else:
             items = await self.repo.continue_watching(limit=1)
             if items:
@@ -3285,11 +3360,13 @@ class Service(CatalogueMixin):
         if not attrs:
             return {"state": "off", "attributes": {"supported_features": 0}}
         banner = attrs.get("banner") if self.cfg.artwork.prefer_banner_for_hero else None
+        anime = attrs.get("anime") or attrs.get("title") or attrs.get("slug")
         out: dict[str, Any] = {
             "supported_features": FEATURE_SEEK if self._can_seek() else 0,
             "media_content_type": "tvshow",
-            "media_title": attrs.get("anime") or attrs.get("title") or attrs.get("slug"),
-            "media_series_title": attrs.get("episode_label") or "",
+            # Home Assistant's TV-show fields: the episode, its show, season and number
+            "media_title": attrs.get("episode_title") or attrs.get("episode_label") or anime,
+            "media_series_title": anime,
             "media_artist": attrs.get("episode_label") or "",
             "entity_picture": banner or attrs.get("poster"),
             "poster": attrs.get("poster"),
@@ -3297,6 +3374,12 @@ class Service(CatalogueMixin):
             "slug": attrs.get("slug"),
             "target": attrs.get("target"),
         }
+        if attrs.get("via"):
+            out["via"] = attrs["via"]
+        if attrs.get("episode") is not None:
+            out["media_episode"] = str(attrs["episode"])
+            if attrs.get("season") is not None:
+                out["media_season"] = str(attrs["season"])
         if attrs.get("duration_s"):
             out["media_duration"] = attrs["duration_s"]
             out["media_position"] = attrs.get("position_s") or 0
@@ -3378,6 +3461,7 @@ class Service(CatalogueMixin):
             {
                 "anime": anime.title if anime else s.episode.anime_slug,
                 "episode_label": self.ep_label(s.episode),
+                "episode_title": s.episode.title or "",
                 **self._image_urls(anime),
                 "next_available": s.next_episode is not None if s.state is not State.PLAYING else None,
             }

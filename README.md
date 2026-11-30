@@ -97,7 +97,10 @@ it**, on by default; it is checked at every start, so installing the app later j
 account signed in on the TV, picks up where the site left off, saves the progress to jut.su itself and has its own
 autoplay and opening / ending skipping. So Jutsu TV runs no tracker for such a start: the player bar shows **In the
 Jutsu app on the TV**, `start` of the now-playing sensor reads `app` (`via: app`), the TV's remote controls playback,
-and the library and queue are re-read from jut.su when the app leaves the screen. The episode always resumes at the
+and the library and queue are re-read from jut.su when the app leaves the screen. From app version 0.3.0 on, Jutsu TV
+also reads what the app plays (every 10 s, on the home network): the media player and the now-playing sensor show the
+episode, its title and position, a pause, and the next episode the app moved on to by itself; the media player has no
+pause / stop / next buttons meanwhile, since the app is driven from the TV. The episode always resumes at the
 site's saved position, and the quality is the app's own. Without the app, or when the TV refuses to launch it, the
 start goes through DLNA as before.
 

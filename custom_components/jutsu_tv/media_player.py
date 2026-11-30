@@ -46,6 +46,12 @@ FOLDERS: dict[str, dict[str, str]] = {
 }
 ROOT_TITLE = "Jutsu TV"
 
+_TRANSPORT = (
+    MediaPlayerEntityFeature.PAUSE
+    | MediaPlayerEntityFeature.STOP
+    | MediaPlayerEntityFeature.NEXT_TRACK
+    | MediaPlayerEntityFeature.PREVIOUS_TRACK
+)
 _SUPPORTED = (
     MediaPlayerEntityFeature.PLAY
     | MediaPlayerEntityFeature.PAUSE
@@ -105,6 +111,8 @@ class JutsuMediaPlayer(JutsuEntity, MediaPlayerEntity):
     @property
     def supported_features(self) -> MediaPlayerEntityFeature:
         features = _SUPPORTED
+        if self._player.get("via") == "app":  # the TV's Jutsu app plays it: watched from here, not driven
+            return features & ~(_TRANSPORT | MediaPlayerEntityFeature.SEEK)
         if int(self._player.get("supported_features") or 0) & PAYLOAD_SEEK:
             features |= MediaPlayerEntityFeature.SEEK
         return features
@@ -116,6 +124,14 @@ class JutsuMediaPlayer(JutsuEntity, MediaPlayerEntity):
     @property
     def media_series_title(self) -> str | None:
         return self._player.get("media_series_title") or None
+
+    @property
+    def media_season(self) -> str | None:
+        return self._player.get("media_season") or None
+
+    @property
+    def media_episode(self) -> str | None:
+        return self._player.get("media_episode") or None
 
     @property
     def media_content_id(self) -> str | None:

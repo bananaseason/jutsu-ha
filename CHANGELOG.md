@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-11-30
+
+### Added
+- With [Jutsu for webOS](https://github.com/kleinpimmel/jutsu-webos) 0.3.0 or newer, Jutsu TV reads what the app
+  plays: the media player and the now-playing sensor show the episode, its title and position, a pause and the next
+  episode the app moved on to by itself. Meanwhile the media player has no pause / stop / next buttons and the panel's
+  player bar shows the progress without them: the app is driven from the TV.
+
+### Changed
+- The media player follows Home Assistant's TV-show fields: `media_title` is the episode (its title, else its label),
+  `media_series_title` the anime, plus `media_season` and `media_episode`. Before, the anime was the title and the
+  episode label the series title.
+
 ## [0.2.1] - 2026-11-30
 
 ### Fixed

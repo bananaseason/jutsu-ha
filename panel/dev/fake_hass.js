@@ -207,7 +207,7 @@ export function panelConfig(lang = "ru") {
 
 // `start: "tv_off"`: a play behaves like a TV Home Assistant cannot see: the sensor says `starting`, then `failed`
 // with the reason; `start: "app"`: the TV opens the episode in its Jutsu app (`starting`, then `app`, which the
-// service clears when the app leaves the screen). `login: "off"`: the jut.su session is signed out. `"refused"`: the service refuses the request at once (site down); `"silent"`: nothing answers.
+// service clears when the app leaves the screen; then it plays, as the app reports). `login: "off"`: the jut.su session is signed out. `"refused"`: the service refuses the request at once (site down); `"silent"`: nothing answers.
 export function createFakeHass({ onChange, playing = "playing", delay = 1, start = "", login = "on" } = {}) {
   const lib = buildLibrary();
   const states = {};
@@ -321,6 +321,8 @@ export function createFakeHass({ onChange, playing = "playing", delay = 1, start
         const attrs = () => ({ ...states[E.now_playing].attributes });
         later(300, () => set(E.now_playing, "idle", { ...attrs(), start: { ...st, phase: "starting", step: "tv", since: now() } }));
         later(700, () => set(E.now_playing, "idle", { ...attrs(), start: { ...st, phase: "app", via: "app", at: now() } }));
+        // the app reports what it plays (its /status): the sensor plays it, the bar shows it without the buttons
+        later(1500, () => set(E.now_playing, "playing", { ...attrs(), ...st, title: t.title, via: "app", position_s: 120, duration_s: 1420, position_updated_at: now() }));
         return;
       }
       if (start === "tv_off") {

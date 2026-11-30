@@ -14,10 +14,13 @@ import logging
 from collections.abc import Awaitable, Callable, Iterable
 from typing import Any, Protocol
 
+from homeassistant.helpers.httpx_client import get_async_client
+
 from ..config import TargetConfig
 from ..const import METHOD_CAST, METHOD_DLNA, METHOD_PLAY_MEDIA, METHOD_WEBOS_BROWSER
 from ..playback.base import NOT_READY_STATES, Player, Target, TargetError
 from ..playback.cast import CastPlayer
+from ..playback.discovery import tv_host
 from ..playback.dlna import DlnaPlayer
 from ..playback.play_media import PlayMediaPlayer
 from ..playback.webos import WebosLaunchPlayer, leave_browser
@@ -265,4 +268,12 @@ def app_for(spec: TargetConfig, bridge: Bridge) -> WebosApp | None:
         return None
     if not {METHOD_DLNA, METHOD_WEBOS_BROWSER} & set(spec.methods):
         return None
-    return WebosApp(bridge, spec.media_player)
+    hass = getattr(bridge, "hass", None)
+    if hass is None:  # no Home Assistant behind the bridge (tests): the app cannot be asked what it plays
+        return WebosApp(bridge, spec.media_player)
+    return WebosApp(
+        bridge,
+        spec.media_player,
+        host=functools.partial(tv_host, hass, spec.media_player),
+        http=get_async_client(hass),
+    )

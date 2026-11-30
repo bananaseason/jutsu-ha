@@ -28,8 +28,11 @@ PLAYING = {
 }
 PLAYER = {
     "supported_features": 2,
-    "media_title": "One Piece",
-    "media_series_title": "1 season, episode 13",
+    "media_title": "The Pirate King",
+    "media_series_title": "One Piece",
+    "media_artist": "1 season, episode 13",
+    "media_season": "1",
+    "media_episode": "13",
     "entity_picture": "http://ha.local:8123/poster/onepiece",
     "banner_https": "https://img.example/banner.jpg",
     "slug": "onepiece",
@@ -83,8 +86,8 @@ async def test_media_attributes_and_image(hass: HomeAssistant) -> None:
     )
     await hass.async_block_till_done()
     attrs = hass.states.get(ENTITY).attributes
-    assert attrs["media_title"] == "One Piece"
-    assert attrs["media_series_title"] == "1 season, episode 13"
+    assert attrs["media_title"] == "The Pirate King" and attrs["media_series_title"] == "One Piece"
+    assert attrs["media_season"] == "1" and attrs["media_episode"] == "13"
     assert attrs["media_duration"] == 1420
     assert attrs["media_position"] == 860
     assert attrs["media_position_updated_at"].isoformat().startswith("2030-01-15T20:00:05")
@@ -346,3 +349,15 @@ async def test_search_media(hass: HomeAssistant) -> None:
     assert service.calls == [("library_search", ("naru",), {})]
     items = result[ENTITY].result
     assert [(i.title, i.media_content_id) for i in items] == [("Naruto", "jutsu_tv://anime/naruto")]
+
+
+async def test_an_episode_in_the_tv_app_is_shown_not_driven(hass: HomeAssistant) -> None:
+    """The TV's Jutsu app plays it: state and position come from the app, the transport buttons are gone."""
+    _, runtime = await setup_entry(hass, ["media_player"])
+    push(runtime, now_playing=("playing", PLAYING), player=("playing", {**PLAYER, "via": "app"}))
+    await hass.async_block_till_done()
+    st = hass.states.get(ENTITY)
+    features = F(st.attributes["supported_features"])
+    assert st.state == "playing" and st.attributes["media_position"] == 860
+    assert not features & (F.PAUSE | F.STOP | F.NEXT_TRACK | F.PREVIOUS_TRACK | F.SEEK)
+    assert features & F.PLAY_MEDIA and features & F.BROWSE_MEDIA

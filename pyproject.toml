@@ -1,6 +1,6 @@
 [project]
 name = "jutsu-tv"
-version = "0.2.1"
+version = "0.3.0"
 description = "Home Assistant integration: watch jut.su on your TVs, progress kept on jut.su."
 readme = "README.md"
 license = {file = "LICENSE"}

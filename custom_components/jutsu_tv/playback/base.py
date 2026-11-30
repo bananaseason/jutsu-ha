@@ -78,6 +78,23 @@ class TargetPreparer(Protocol):
         ...
 
 
+@dataclass(slots=True, frozen=True)
+class AppStatus:
+    """What the TV app says it plays (its ``/status``): the episode it is on and where, after any switch made in the
+    app itself (autoplay, «next episode»)."""
+
+    state: str  # playing | paused | buffering
+    path: str = ""  # episode page, "<anime>/<season>/<episode>.html"
+    slug: str = ""
+    anime_title: str = ""
+    title: str = ""  # the episode's own title
+    season: int | None = None
+    episode: int | None = None
+    position_s: float = 0.0  # at the moment the app answered
+    duration_s: float = 0.0
+    quality: int | None = None
+
+
 @runtime_checkable
 class AppLauncher(Protocol):
     """A jut.su app on the TV that plays an episode by itself and writes its progress to the site (LG webOS)."""
@@ -92,6 +109,10 @@ class AppLauncher(Protocol):
 
     async def in_front(self) -> bool:
         """Whether the TV is on with the app in the foreground."""
+        ...
+
+    async def status(self) -> AppStatus | None:
+        """What the app plays now; None when it plays nothing or cannot be asked."""
         ...
 
 
