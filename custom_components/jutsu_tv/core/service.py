@@ -2722,7 +2722,8 @@ class Service(CatalogueMixin):
         progress to jut.su itself, so no tracker session runs: a running one is stopped first (it saves its
         position), and the anime is re-read from the site once the app leaves the screen. ``start`` of the
         now-playing sensor says ``app`` meanwhile. None = the TV has no app or refused to launch it: the caller
-        streams as usual (the TV is on by then), as for ``from_start`` with an app too old to start at 0:00."""
+        streams as usual (the TV is on by then). ``from_start`` with an app too old to start at 0:00 still plays in the
+        app (a TV with the app never streams): it resumes, and the reply and ``start.from_start`` say so."""
         if ep.id is None:
             await self.repo.upsert_episodes(anime.slug, [ep])
         self._start_seq += 1
@@ -2762,11 +2763,12 @@ class Service(CatalogueMixin):
                 event(self.log, "play.app_absent", target=target_name)
                 self._start_info = {"phase": ""}
                 return None
-            if from_start and not app.can_start_over():
-                event(self.log, "play.app_cannot_start_over", target=target_name)  # the stream starts at 0:00
-                self._start_info = {"phase": ""}
-                return None
-            await app.play(ep.path, slug=anime.slug, title=anime.title, from_start=from_start)
+            # a TV with the app plays in the app; one too old to start at 0:00 resumes where the site left off, and
+            # the reply and ``start.from_start`` say so
+            over = from_start and app.can_start_over()
+            if from_start and not over:
+                event(self.log, "play.app_cannot_start_over", target=target_name)
+            await app.play(ep.path, slug=anime.slug, title=anime.title, from_start=over)
         except PlayerError as e:
             event(self.log, "play.app_failed", level=logging.WARNING, target=target_name, error=str(e))
             self._start_info = {"phase": ""}
@@ -2779,6 +2781,8 @@ class Service(CatalogueMixin):
         await self.repo.set_setting(SETTING_LAST_TARGET, target_name)
         info = {k: v for k, v in info.items() if k != "step"}
         info.update(phase="app", via="app", at=self._wall().isoformat(timespec="seconds"))
+        if from_start:
+            info["from_start"] = "yes" if over else "not_supported"
         self._start_info = info
         await self.push_state()
         await self._tell(
@@ -2793,15 +2797,22 @@ class Service(CatalogueMixin):
         self._app_slugs.add(anime.slug)
         self._app_target, self._app_status, self._app_status_at = target_name, None, None
         self._watch_app(target_name, app)
+        text = t(
+            "play.app",
+            title=anime.title,
+            episode=self.ep_label(ep),
+            target=self.target_phrase(target_name),
+        )
+        if from_start and not over:
+            text += " " + t("play.app_no_start_over")
         return Reply(
             True,
-            t(
-                "play.app",
-                title=anime.title,
-                episode=self.ep_label(ep),
-                target=self.target_phrase(target_name),
-            ),
-            data={"episode": self._episode_view(anime, ep), "via": "app"},
+            text,
+            data={
+                "episode": self._episode_view(anime, ep),
+                "via": "app",
+                "from_start": info.get("from_start"),
+            },
         )
 
     def _watch_app(self, target_name: str, app: AppLauncher) -> None:

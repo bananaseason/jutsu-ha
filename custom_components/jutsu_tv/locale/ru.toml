@@ -19,6 +19,7 @@ already = "Уже включаю, подожди несколько секунд
 started = "▶️ {title}, {episode}, с {position}. Включаю {target}."
 started_from_start = "▶️ {title}, {episode}. Включаю {target}."
 app = "▶️ {title}, {episode}. Открываю в приложении Jutsu {target}."
+app_no_start_over = "С начала не выйдет: приложение на телевизоре пока не умеет, продолжит с места, сохранённого на сайте."
 episode = "▶️ {title}, {episode}."
 episode_resume = "▶️ {title}, {episode}, с {position}."
 replaced = "Ок, вместо {old} включаю {new}."

@@ -480,7 +480,8 @@ async def test_a_stream_wins_over_an_old_app_report(
 async def test_from_start_in_the_app(clock: FakeClock, svc: Service, app: FakeApp) -> None:
     """«второй сезон шестую серию сначала»: the app is told to start at 0:00."""
     r = await clock.drive(svc.play("naruto", episode=2, from_start=True))
-    assert r.ok and r.data["via"] == "app"
+    assert r.ok and r.data["via"] == "app" and r.data["from_start"] == "yes"
+    assert t("play.app_no_start_over") not in r.text
     assert app.launched == [
         {"path": "naruto/episode-2.html", "slug": "naruto", "title": "Наруто", "from_start": True}
     ]
@@ -488,13 +489,16 @@ async def test_from_start_in_the_app(clock: FakeClock, svc: Service, app: FakeAp
     assert "from_start" not in app.launched[-1]
 
 
-async def test_from_start_with_an_app_too_old_streams_from_0(
-    clock: FakeClock, svc: Service, app: FakeApp, players
+async def test_from_start_with_an_app_too_old_still_plays_in_the_app(
+    clock: FakeClock, svc: Service, app: FakeApp, players, notifier
 ) -> None:
+    """A TV with the app plays in the app, never by DLNA; an app without ``fromStart`` resumes, and the reply says so."""
     app.start_over = False
     r = await clock.drive(svc.play("naruto", episode=2, from_start=True))
-    assert r.ok and app.launched == [] and players["dlna"].url is not None
-    assert svc.tracker.state is State.PLAYING and svc.tracker.session.position_s < 30
+    assert r.ok and r.data["via"] == "app" and r.data["from_start"] == "not_supported"
+    assert app.launched == [{"path": "naruto/episode-2.html", "slug": "naruto", "title": "Наруто"}]
+    assert t("play.app_no_start_over") in r.text and players["dlna"].url is None
+    assert _start(notifier)["from_start"] == "not_supported"
 
 
 async def test_from_start_without_an_episode_starts_the_resume_point_over(

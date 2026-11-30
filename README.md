@@ -153,7 +153,7 @@ internal key (`living_room`) works too. Left out, the TV in use is taken.
 
 | Action | What it does |
 |---|---|
-| `jutsu_tv.play` | Play an anime (`anime`: title or slug, optional `season` and `episode`), an exact episode (`episode_id` or `episode_path`); `from_start` starts at 0:00 instead of the resume point (in the Jutsu app on an LG too, from app 0.3.1; an older app streams instead); optional `target`, `quality` |
+| `jutsu_tv.play` | Play an anime (`anime`: title or slug, optional `season` and `episode`), an exact episode (`episode_id` or `episode_path`); `from_start` starts at 0:00 instead of the resume point (in the Jutsu app on an LG too, from app 0.3.1; an older app still plays it, from where the site left off, and the reply says so); optional `target`, `quality` |
 | `jutsu_tv.continue` | Resume what you watched last, optional `target` |
 | `jutsu_tv.command` | Run a text command («смотри наруто 5 в спальне», "watch Naruto 5 in the bedroom"); returns the reply |
 | `jutsu_tv.switch_target` | Move the running episode to another TV at the same position |

@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-11-30
+
+### Changed
+- `from_start` on an LG whose Jutsu app is older than 0.3.1 now plays in the app as well, from where the site left off
+  (a TV with the app never streams); the reply says it cannot start from the beginning, and `start.from_start` of the
+  now-playing sensor (and the reply's `from_start`) reads `not_supported` (`yes` when the app starts at 0:00).
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
@@ -11,8 +18,7 @@ All notable changes to this project are documented here. The format follows
   episode the app moved on to by itself. Meanwhile the media player has no pause / stop / next buttons and the panel's
   player bar shows the progress without them: the app is driven from the TV.
 - `jutsu_tv.play` takes `from_start` with an anime (and season / episode) or an episode path too, not only with an
-  episode id. In the Jutsu app on an LG it starts the episode at 0:00 from app 0.3.1 on; with an older app such a start
-  streams from 0:00 instead.
+  episode id. In the Jutsu app on an LG it starts the episode at 0:00 from app 0.3.1 on.
 
 ### Changed
 - The media player follows Home Assistant's TV-show fields: `media_title` is the episode (its title, else its label),
